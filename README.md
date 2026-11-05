@@ -13,6 +13,14 @@ PWA que guía la preparación de nuestros juegos de mesa según el número de ju
 - En cada guía, pestañas **Turno** (resumen de turno, ronda y fin de partida) o **Reglas** (para aprender a jugar, en capítulos) y **Puntos** (hoja de puntuación por categorías con recuento, calculadora por categoría y desempate).
 - La pantalla no se apaga mientras sigues una guía. Las casillas marcadas y los puntos se guardan 4 h desde el último cambio (aguantan que Android cierre la app) y después la partida empieza de cero. Para volver atrás se usa el botón atrás del móvil.
 
+## Copia para el PC (página de Claude)
+
+Hay una copia de la app publicada como página de Claude para consultarla en el ordenador: https://claude.ai/artifact/3Y3srwMRfqrgfQ2sXKat2F (privada).
+
+- `npm run artifact` construye `dist/` y prepara `artifact/` (sin service worker, manifest ni metas de móvil; `artifact/files.json` lista los ficheros que acompañan a la página).
+- Cada vez que se publica un cambio en `main`, se vuelve a publicar `artifact/index.html` con esos ficheros en la misma página.
+- El progreso y los puntos se guardan aparte en cada navegador: lo que marcas en el móvil no aparece en el PC.
+
 ## Instalar en el móvil
 
 1. Abre la dirección de la app en **Chrome** (Android).

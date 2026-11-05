@@ -7,7 +7,8 @@
   "scripts": {
     "check": "node scripts/check.mjs",
     "build": "node scripts/build.mjs",
-    "serve": "npm run build && npx --yes serve@14.2.4 dist -l 4173"
+    "serve": "npm run build && npx --yes serve@14.2.4 dist -l 4173",
+    "artifact": "node scripts/build.mjs && node scripts/artifact.mjs"
   },
   "devDependencies": {
     "ajv": "8.17.1",

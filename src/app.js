@@ -648,7 +648,8 @@ loadGames().then(list => { GAMES = list; render(); }).catch(() => {
 });
 
 /* ---------- actualizaciones de la app ---------- */
-if ('serviceWorker' in navigator) {
+// En la copia publicada como página de Claude no hay service worker (window.RONDA_CERO_ARTIFACT).
+if ('serviceWorker' in navigator && !window.RONDA_CERO_ARTIFACT) {
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
     // Comprobar novedades al abrir y cada vez que se vuelve a la app desde segundo plano.
     const check = () => reg.update().catch(() => {});
