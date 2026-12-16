@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 1,
+  "id": "ethnos",
+  "name": "Ethnos",
+  "publisher": "CMON (2.ª edición)",
+  "sources": [
+    {
+      "title": "Ethnos 2nd Edition – Rulebook (EN)",
+      "file": "ETHNOS_rulebook_web_v3.pdf"
+    }
+  ],
+  "players": {
+    "min": 1,
+    "max": 6,
+    "default": 4
+  },
+  "options": [
+    {
+      "id": "firstGame",
+      "label": "¿Primera partida? (clanes recomendados)",
+      "type": "boolean",
+      "default": false,
+      "when": {
+        "gte": [
+          "players",
+          2
+        ]
+      }
+    },
+    {
+      "id": "recruit",
+      "label": "Modo Reclutamiento (menos azar)",
+      "type": "boolean",
+      "default": false,
+      "when": {
+        "gte": [
+          "players",
+          2
+        ]
+      },
+      "help": "Siempre hay al menos 3 cartas en la reserva de aliados."
+    }
+  ],
+  "vars": {
+    "ages": [
+      {
+        "when": {
+          "lte": [
+            "players",
+            3
+          ]
+        },
+        "value": 2
+      },
+      {
+        "value": 3
+      }
+    ],
+    "clans": [
+      {
+        "when": {
+          "lte": [
+            "players",
+            3
+          ]
+        },
+        "value": 5
+      },
+      {
+        "value": 6
+      }
+    ],
+    "tokens": [
+      {
+        "when": {
+          "lte": [
+            "players",
+            3
+          ]
+        },
+        "value": 2
+      },
+      {
+        "value": 3
+      }
+    ],
+    "pool": [
+      {
+        "when": {
+          "eq": [
+            "players",
+            1
+          ]
+        },
+        "value": 4
+      },
+      {
+        "when": {
+          "eq": [
+            "players",
+            2
+          ]
+        },
+        "value": 4
+      },
+      {
+        "when": {
+          "eq": [
+            "players",
+            3
+          ]
+        },
+        "value": 6
+      },
+      {
+        "when": {
+          "eq": [
+            "players",
+            4
+          ]
+        },
+        "value": 8
+      },
+      {
+        "when": {
+          "eq": [
+            "players",
+            5
+          ]
+        },
+        "value": 10
+      },
+      {
+        "value": 12
+      }
+    ],
+    "side": [
+      {
+        "when": {
+          "lte": [
+            "players",
+            3
+          ]
+        },
+        "value": "de 2-3 jugadores"
+      },
+      {
+        "value": "de tu número de jugadores"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "board",
+      "title": "Tablero",
+      "steps": [
+        {
+          "id": "board",
+          "who": "table",
+          "text": "Coloca el tablero en el centro de la mesa."
+        },
+        {
+          "id": "tokensBig",
+          "who": "table",
+          "text": "Baraja boca abajo las 18 fichas de Prestigio y pon 3 en cada Región. Voltéalas y ordénalas de menor a mayor: la más baja en la casilla I y la más alta en la III.",
+          "when": {
+            "gte": [
+              "players",
+              4
+            ]
+          }
+        },
+        {
+          "id": "tokensSmall",
+          "who": "table",
+          "text": "Quita las fichas de Prestigio marcadas «4+» y devuélvelas a la caja. Baraja el resto boca abajo, pon 2 en cada Región, voltéalas y ordénalas de menor a mayor (la más baja en la casilla I).",
+          "when": {
+            "lte": [
+              "players",
+              3
+            ]
+          }
+        },
+        {
+          "id": "soloSwap",
+          "who": "table",
+          "text": "Solitario: intercambia fichas entre Regiones hasta que la Roja y la Azul tengan las más altas del tablero (deberían quedar 8, 8, 10 y 12). Ve alternando entre Roja y Azul, cambiando su ficha más baja por la más alta de otra Región, y al final vuelve a ordenarlas de menor a mayor.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        },
+        {
+          "id": "markers",
+          "who": "eachPlayer",
+          "text": "Cada jugador elige color, coge sus 26 marcadores de control y pone 1 en la casilla 0 del marcador de Prestigio (el borde del tablero).",
+          "when": {
+            "gte": [
+              "players",
+              2
+            ]
+          }
+        },
+        {
+          "id": "markersSolo",
+          "who": "table",
+          "text": "Elige color, coge tus 26 marcadores de control y pon 1 en la casilla 0 del marcador de Prestigio. Coge otro color para el Jefe Bruno, tu rival virtual, y pon también su marcador en el 0.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "clansSec",
+      "title": "Clanes y mazo",
+      "steps": [
+        {
+          "id": "clansRandom",
+          "who": "table",
+          "text": "Baraja las 12 cartas de preparación y revela {clans}: son los clanes de esta partida. Junta las 12 cartas de aliado de cada uno de esos clanes y barájalas: es el mazo de aliados. Lo demás, a la caja.",
+          "when": {
+            "all": [
+              {
+                "gte": [
+                  "players",
+                  2
+                ]
+              },
+              {
+                "not": {
+                  "is": "firstGame"
+                }
+              }
+            ]
+          },
+          "randomizer": {
+            "type": "pick",
+            "from": [
+              "Pandas rojos",
+              "Búhos",
+              "Osos",
+              "Conejos",
+              "Mapaches",
+              "Tigres",
+              "Monos",
+              "Kois",
+              "Ciervos",
+              "Perros",
+              "Cuervos",
+              "Zorros"
+            ],
+            "count": "{clans}"
+          }
+        },
+        {
+          "id": "clansFirst6",
+          "who": "table",
+          "text": "Primera partida: usa Monos, Osos, Tigres, Pandas rojos, Cuervos y Zorros. Junta sus cartas de aliado y barájalas: es el mazo de aliados. Lo demás, a la caja.",
+          "when": {
+            "all": [
+              {
+                "gte": [
+                  "players",
+                  4
+                ]
+              },
+              {
+                "is": "firstGame"
+              }
+            ]
+          }
+        },
+        {
+          "id": "clansFirst5",
+          "who": "table",
+          "text": "Primera partida: usa 5 de estos clanes: Monos, Osos, Tigres, Pandas rojos, Cuervos y Zorros. Junta sus cartas de aliado y barájalas: es el mazo de aliados. Lo demás, a la caja.",
+          "when": {
+            "all": [
+              {
+                "gte": [
+                  "players",
+                  2
+                ]
+              },
+              {
+                "lte": [
+                  "players",
+                  3
+                ]
+              },
+              {
+                "is": "firstGame"
+              }
+            ]
+          },
+          "randomizer": {
+            "type": "pick",
+            "from": [
+              "Monos",
+              "Osos",
+              "Tigres",
+              "Pandas rojos",
+              "Cuervos",
+              "Zorros"
+            ],
+            "count": 5
+          }
+        },
+        {
+          "id": "clansSolo",
+          "who": "table",
+          "text": "Solitario: usa siempre Kois, Conejos, Cuervos, Osos, Monos y Mapaches. Junta sus cartas de aliado y barájalas: es el mazo de aliados. Deja sus 6 cartas de preparación boca arriba a un lado: sirven para elegir el líder de los grupos del Jefe Bruno.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        },
+        {
+          "id": "clanSetup",
+          "who": "table",
+          "text": "Según los clanes que hayan salido:",
+          "group": true,
+          "substeps": [
+            {
+              "id": "koi",
+              "text": "Kois: el tablero de Koi junto al tablero, por la cara {side}. Cada jugador pone 1 marcador de control a su lado."
+            },
+            {
+              "id": "fox",
+              "text": "Zorros: las 6 fichas de Zorro junto al tablero.",
+              "when": {
+                "not": {
+                  "eq": [
+                    "players",
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bear",
+              "text": "Osos: la ficha de Oso junto al tablero, por la cara {side}."
+            },
+            {
+              "id": "monkey",
+              "text": "Monos: cada jugador coge un tablero de Asentamiento de los Monos."
+            },
+            {
+              "id": "raccoon",
+              "text": "Mapaches: las 14 monedas de Mapache junto al tablero."
+            }
+          ]
+        },
+        {
+          "id": "soloDash",
+          "who": "table",
+          "text": "Solitario: pon las 3 cartas de modo solitario en fila junto al tablero (Blanco/Verde a la izquierda, Amarillo/Negro en medio y Rojo/Azul a la derecha). Es el panel del Jefe Bruno.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "title": "Inicio de la Era",
+      "steps": [
+        {
+          "id": "ageInfo",
+          "who": "table",
+          "text": "La partida dura {ages} Eras. Repite esta sección al empezar cada Era (al final de la Era, recuperad todas las cartas de aliado y barajadlas en un mazo nuevo)."
+        },
+        {
+          "id": "draw",
+          "who": "eachPlayer",
+          "text": "Cada jugador roba 1 carta del mazo de aliados.",
+          "when": {
+            "gte": [
+              "players",
+              2
+            ]
+          }
+        },
+        {
+          "id": "drawSolo",
+          "who": "table",
+          "text": "Roba 1 carta del mazo de aliados.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        },
+        {
+          "id": "pool",
+          "who": "table",
+          "text": "Revela {pool} cartas del mazo y ponlas boca arriba en fila junto al tablero: es la reserva de aliados."
+        },
+        {
+          "id": "dragons",
+          "who": "table",
+          "text": "Divide el resto del mazo en dos mitades. Baraja las 3 cartas de Dragón en la mitad de abajo y pon la otra mitad encima: los Dragones quedan en la mitad inferior."
+        },
+        {
+          "id": "soloBruno",
+          "who": "table",
+          "text": "Solitario: roba 3 cartas del mazo de aliados y ponlas en la columna de su color del panel del Jefe Bruno.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        },
+        {
+          "id": "first",
+          "who": "table",
+          "text": "Primera Era: el jugador inicial se sortea. En las siguientes, empieza quien tenga menos Prestigio (si hay empate, el empatado más cercano, en sentido horario, a quien sacó el tercer Dragón).",
+          "when": {
+            "gte": [
+              "players",
+              2
+            ]
+          },
+          "randomizer": {
+            "type": "firstPlayer"
+          }
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "id": "turn",
+      "title": "Tu turno: una de dos",
+      "items": [
+        {
+          "id": "t1",
+          "text": "Reclutar 1 aliado: coge 1 carta boca arriba de la reserva (no se repone) o roba la primera del mazo."
+        },
+        {
+          "id": "t2",
+          "text": "Jugar un grupo: de 1 a 10 cartas de tu mano del mismo clan o del mismo color (no mezclando ambas cosas)."
+        },
+        {
+          "id": "t3",
+          "text": "Límite de mano: 10 cartas. Con 10 en la mano no puedes reclutar: tienes que jugar un grupo."
+        },
+        {
+          "id": "t4",
+          "text": "Si robas un Dragón del mazo, enséñalo, déjalo junto al tablero y roba otra carta. Al salir el tercero, la Era acaba al instante."
+        },
+        {
+          "id": "t5",
+          "text": "Modo Reclutamiento: si en la reserva quedan menos de 3 cartas, revela del mazo hasta que haya 3 (si sale un Dragón, roba otra).",
+          "when": {
+            "is": "recruit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "party",
+      "title": "Jugar un grupo",
+      "items": [
+        {
+          "id": "p1",
+          "text": "Pon las cartas boca arriba y elige 1 como líder (encima del grupo)."
+        },
+        {
+          "id": "p2",
+          "text": "Pon 1 marcador de control en la Región del color del líder, si el grupo tiene más cartas que marcadores tuyos hay allí (1 carta para el primero, 2 para el segundo…).",
+          "when": {
+            "gte": [
+              "players",
+              4
+            ]
+          }
+        },
+        {
+          "id": "p2b",
+          "text": "Pon 1 marcador de control en la Región del color del líder, si el grupo tiene más cartas que marcadores tuyos hay allí (1 carta para el primero, 2 para el segundo…).",
+          "when": {
+            "eq": [
+              "players",
+              3
+            ]
+          }
+        },
+        {
+          "id": "p2c",
+          "text": "A 2 jugadores: para poner un marcador en una Región, el grupo necesita más cartas que el total de marcadores de los dos en esa Región.",
+          "when": {
+            "lte": [
+              "players",
+              2
+            ]
+          }
+        },
+        {
+          "id": "p3",
+          "text": "Usa la habilidad del líder. Las demás cartas del grupo no hacen nada (salvo los Perros)."
+        },
+        {
+          "id": "p4",
+          "text": "Descarta el resto de tu mano boca arriba a la reserva de aliados: ahora las puede coger cualquiera."
+        },
+        {
+          "id": "p5",
+          "text": "Puedes jugar grupos más grandes de lo necesario (dan más Prestigio) o más pequeños sin poner marcador, solo por el Prestigio del grupo."
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "title": "Fin de la Era (al salir el tercer Dragón)",
+      "items": [
+        {
+          "id": "e1",
+          "text": "Todos descartan las cartas que tengan en la mano."
+        },
+        {
+          "id": "e2",
+          "text": "Regiones, 1.ª Era: quien tenga más marcadores en cada Región gana la ficha de la casilla I."
+        },
+        {
+          "id": "e3",
+          "text": "Regiones, 2.ª Era: el primero gana la ficha II y el segundo, la I.",
+          "when": {
+            "gte": [
+              "players",
+              3
+            ]
+          }
+        },
+        {
+          "id": "e3b",
+          "text": "Regiones, 2.ª Era (2 jugadores): solo puntúa el primero, con la ficha II. Si solo uno tiene marcadores en una Región, gana las dos fichas.",
+          "when": {
+            "lte": [
+              "players",
+              2
+            ]
+          }
+        },
+        {
+          "id": "e4",
+          "text": "Regiones, 3.ª Era: el primero gana la III, el segundo la II y el tercero la I.",
+          "when": {
+            "gte": [
+              "players",
+              4
+            ]
+          }
+        },
+        {
+          "id": "e5",
+          "text": "Empates en una Región: se suman los premios de los empatados y se reparten a partes iguales (redondeando hacia abajo). Los Zorros desempatan."
+        },
+        {
+          "id": "e6",
+          "text": "Grupos: cada grupo que tengas delante da Prestigio según su tamaño: 1 carta = 0, 2 = 1, 3 = 3, 4 = 6, 5 = 10, 6 o más = 15. Los Perros se descartan antes de contar."
+        },
+        {
+          "id": "e7",
+          "text": "Habilidades que puntúan al final de la Era: Conejos, Osos, Kois, Mapaches, Monos, Perros y Zorros."
+        },
+        {
+          "id": "e8",
+          "text": "Después: descartad los grupos. Los marcadores de control (tablero, Koi y Monos) se quedan. El Oso y los Zorros vuelven al lado del tablero y las monedas de Mapache usadas salen de la partida."
+        },
+        {
+          "id": "e9",
+          "text": "Si no era la última Era: aparta los Dragones, baraja todas las cartas de aliado y vuelve a Inicio de la Era."
+        }
+      ]
+    },
+    {
+      "id": "clanList",
+      "title": "Clanes (solo el líder usa su habilidad)",
+      "items": [
+        {
+          "id": "c1",
+          "text": "Pandas rojos: te quedas en la mano tantas cartas como tenga el grupo, en vez de descartarlas."
+        },
+        {
+          "id": "c2",
+          "text": "Búhos: si pones un marcador, puedes jugar otro grupo de tu mano antes de descartar."
+        },
+        {
+          "id": "c3",
+          "text": "Osos: si es el grupo con líder Oso más grande, ganas 4 de Prestigio y pones la ficha de Oso encima. Al final de la Era, quien la tenga gana lo que indica la ficha."
+        },
+        {
+          "id": "c4",
+          "text": "Conejos: al final de la Era, el grupo puntúa como si tuviera 1 carta más."
+        },
+        {
+          "id": "c5",
+          "text": "Mapaches: pon la moneda de Mapache de menor valor sobre la ficha de Prestigio de esa Región en esta Era; el ganador de la Región la suma."
+        },
+        {
+          "id": "c6",
+          "text": "Tigres: necesitas 1 carta menos de lo normal para poner el marcador en su Región."
+        },
+        {
+          "id": "c7",
+          "text": "Monos: además, pones 1 marcador en la casilla de ese color de tu tablero de Asentamiento. Al final de cada Era puedes vaciarlo y puntuar según cuántos quites, o esperar a otra Era."
+        },
+        {
+          "id": "c8",
+          "text": "Kois: sube tu marcador en el tablero de Koi tantas casillas como cartas tenga el grupo. Si alcanzas o pasas un símbolo de Koi, pones otro marcador en cualquier Región. Al final de cada Era, el tablero de Koi puntúa como una Región más."
+        },
+        {
+          "id": "c9",
+          "text": "Ciervos: el marcador puede ir a cualquier Región (el grupo tiene que ser lo bastante grande para esa Región)."
+        },
+        {
+          "id": "c10",
+          "text": "Perros: nunca son líderes. Son comodines para cualquier grupo, pero se descartan antes de puntuar los grupos."
+        },
+        {
+          "id": "c11",
+          "text": "Cuervos: tras descartar, robas del mazo tantas cartas como tenga el grupo."
+        },
+        {
+          "id": "c12",
+          "text": "Zorros: coge 1 ficha de Zorro libre de valor igual o menor que el tamaño del grupo. Desempatan Regiones y el tablero de Koi (gana la mayor suma; si no, la ficha más alta)."
+        }
+      ]
+    },
+    {
+      "id": "solo",
+      "title": "Solitario: el Jefe Bruno",
+      "when": {
+        "eq": [
+          "players",
+          1
+        ]
+      },
+      "items": [
+        {
+          "id": "s1",
+          "text": "Juegas siempre con el modo Reclutamiento."
+        },
+        {
+          "id": "s2",
+          "text": "Después de reclutar, elige 1 carta de la reserva y ponla en la columna de su color del panel del Jefe Bruno; repón la reserva con 1 carta del mazo."
+        },
+        {
+          "id": "s3",
+          "text": "Después de jugar un grupo, elige 1 de las cartas que has descartado para el panel. Si no descartas ninguna, pon la primera del mazo."
+        },
+        {
+          "id": "s4",
+          "text": "Tras cada turno tuyo, si alguna columna cumple su condición (indicada en el panel) y le permite poner un marcador, el Jefe Bruno juega ese grupo. Si hay varias, la de más a la izquierda. Solo un grupo a la vez."
+        },
+        {
+          "id": "s5",
+          "text": "Líder de su grupo: eliges una de las cartas de preparación boca arriba y la volteas; no se repite hasta que se hayan usado todas."
+        },
+        {
+          "id": "s6",
+          "text": "Kois: marcador donde empata, si no donde pierde, si no donde gana. Mapaches: moneda donde gana, si no donde empata, si no donde pierde. Monos: siempre en una Región sin marcador en su Asentamiento, y siempre lo puntúa al final de la Era."
+        },
+        {
+          "id": "s7",
+          "text": "Después, su grupo va a su zona de juego y descartas 1 carta cualquiera de su panel."
+        },
+        {
+          "id": "s8",
+          "text": "Más fácil: en vez de descartar una carta de su panel, te la quedas. Más difícil: cuando coges de la reserva, las otras 2 cartas van a su panel."
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "notes": "El Prestigio se lleva en el marcador del tablero. Esta hoja ayuda a no equivocarse: anota lo de cada Era y suma.",
+    "categories": [
+      {
+        "id": "regions",
+        "label": "Regiones",
+        "help": "Prestigio de las Regiones y del tablero de Koi en todas las Eras."
+      },
+      {
+        "id": "parties",
+        "label": "Grupos",
+        "help": "Cuántos grupos de cada tamaño has puntuado en toda la partida (sin contar Perros; los de líder Conejo, con 1 carta más).",
+        "inputs": [
+          {
+            "id": "s2",
+            "label": "De 2 cartas",
+            "mult": 1
+          },
+          {
+            "id": "s3",
+            "label": "De 3",
+            "mult": 3
+          },
+          {
+            "id": "s4",
+            "label": "De 4",
+            "mult": 6
+          },
+          {
+            "id": "s5",
+            "label": "De 5",
+            "mult": 10
+          },
+          {
+            "id": "s6",
+            "label": "De 6 o más",
+            "mult": 15
+          }
+        ]
+      },
+      {
+        "id": "extras",
+        "label": "Otros",
+        "help": "Osos, Monos, monedas de Mapache y lo que den otras habilidades."
+      }
+    ],
+    "rival": {
+      "label": "Jefe Bruno",
+      "when": {
+        "eq": [
+          "players",
+          1
+        ]
+      }
+    },
+    "tiebreak": "Si hay empate, gana quien tenga más marcadores de control en el tablero. Si sigue, quien tenga el grupo más grande de la última Era; después el segundo más grande, y así."
+  }
+}

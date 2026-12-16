@@ -86,3 +86,4 @@ npm run serve      # construir y servir en http://localhost:4173
 - **Dune: Imperium – Insurrección**: solo 3–4 jugadores (los suplementos de Rivales para 1–2 y de 6 jugadores no están en el proyecto).
 - **La corona del viejo rey**: rango 2–4 asumido (el reglamento no lo indica) y sin modo solitario (va en otro cuadernillo).
 - **Concordia**: la hoja de Inicio rápido (preparación) no está en el proyecto; la preparación sale de un resumen en línea y de lo que conocemos del juego. Revisar en la primera partida.
+- **Ethnos (2.ª edición)**: manual solo en inglés; nombres de clanes y términos traducidos por nosotros (Grupo, Líder, Reserva de aliados, Era, Prestigio).
