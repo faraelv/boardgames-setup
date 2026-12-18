@@ -256,7 +256,8 @@
               "Zorros"
             ],
             "count": "{clans}"
-          }
+          },
+          "tip": "Con 2 o 3 jugadores se juega con 5 clanes; con 4 o más, con 6. En la primera partida pasa lo mismo, solo que los clanes se eligen de la lista recomendada."
         },
         {
           "id": "clansFirst6",
@@ -416,7 +417,7 @@
         {
           "id": "soloBruno",
           "who": "table",
-          "text": "Solitario: roba 3 cartas del mazo de aliados y ponlas en la columna de su color del panel del Jefe Bruno.",
+          "text": "Solitario, solo al preparar la partida (1.ª Era): roba las 3 primeras cartas del mazo de aliados y ponlas en la columna de su color del panel del Jefe Bruno.",
           "when": {
             "eq": [
               "players",
