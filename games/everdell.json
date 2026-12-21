@@ -7,6 +7,10 @@
     {
       "title": "Reglamento Everdell",
       "file": "Everdell.pdf"
+    },
+    {
+      "title": "Newleaf – Rules of Play (EN)",
+      "file": "Everdell - Newleaf.pdf"
     }
   ],
   "players": {
@@ -40,6 +44,78 @@
           "label": "Año 3: Rugwort el Travieso"
         }
       ]
+    },
+    {
+      "id": "newleaf",
+      "label": "¿Expansión Newleaf?",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "nlMode",
+      "label": "¿Qué parte de Newleaf?",
+      "type": "choice",
+      "default": "full",
+      "when": {
+        "is": "newleaf"
+      },
+      "choices": [
+        {
+          "value": "full",
+          "label": "Completa: estación de tren, visitantes y cartas nuevas"
+        },
+        {
+          "value": "cards",
+          "label": "Solo las cartas nuevas"
+        }
+      ]
+    },
+    {
+      "id": "nlTickets",
+      "label": "¿Billetes de tren?",
+      "type": "boolean",
+      "default": true,
+      "when": {
+        "is": "newleaf"
+      }
+    },
+    {
+      "id": "nlReserve",
+      "label": "¿Fichas de reserva?",
+      "type": "boolean",
+      "default": true,
+      "when": {
+        "is": "newleaf"
+      }
+    },
+    {
+      "id": "nlEvents",
+      "label": "¿Eventos y bosques de Newleaf?",
+      "type": "boolean",
+      "default": true,
+      "when": {
+        "is": "newleaf"
+      },
+      "help": "3 bosques, 2 eventos básicos y 9 eventos especiales nuevos."
+    },
+    {
+      "id": "nlPowers",
+      "label": "¿Poderes de jugador (gatos, murciélagos, caracoles y abejas)?",
+      "type": "boolean",
+      "default": false,
+      "when": {
+        "all": [
+          {
+            "is": "newleaf"
+          },
+          {
+            "gte": [
+              "players",
+              2
+            ]
+          }
+        ]
+      }
     }
   ],
   "vars": {
@@ -114,9 +190,154 @@
           "text": "Pon las 4 losetas de evento básico a lo largo del río. Baraja los eventos especiales y pon 4 en las ramas inferiores del Ever Tree; el resto, a la caja."
         },
         {
+          "id": "nlBoard",
+          "who": "table",
+          "text": "Newleaf: coloca el tablero de la Estación de Newleaf a la derecha del tablero principal.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "eq": [
+                  "nlMode",
+                  "full"
+                ]
+              }
+            ]
+          },
+          "tip": "Con la estación de Newleaf se recomienda no usar Pearlbrook ni Spirecrest."
+        },
+        {
+          "id": "nlLoco",
+          "who": "table",
+          "text": "Solo cartas de Newleaf: quita las 2 cartas de Locomotora.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "eq": [
+                  "nlMode",
+                  "cards"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "nlCards",
+          "who": "table",
+          "text": "Newleaf: baraja las criaturas y construcciones con el símbolo de Newleaf en el mazo principal antes de repartir.",
+          "when": {
+            "is": "newleaf"
+          }
+        },
+        {
+          "id": "nlForest",
+          "who": "table",
+          "text": "Newleaf: baraja sus 3 cartas de Bosque con las demás antes de poner los bosques.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "is": "nlEvents"
+              }
+            ]
+          }
+        },
+        {
+          "id": "nlBasic",
+          "who": "table",
+          "text": "Newleaf: pon sus 2 eventos básicos en sus huecos del tablero (no si juegas con Pearlbrook).",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "is": "nlEvents"
+              }
+            ]
+          }
+        },
+        {
+          "id": "nlSpecial",
+          "who": "table",
+          "text": "Newleaf: añade sus 9 eventos especiales antes de sortear los 4. Puedes mezclarlos con todos, coger 2 de Newleaf y 2 del juego base, o usar solo los de Newleaf.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "is": "nlEvents"
+              }
+            ]
+          },
+          "warning": "Con tantas cartas nuevas, conviene quitar los eventos especiales del juego base que dependen de cartas concretas (por ejemplo Servicio de Médicos Voladores y Recordando a los Caídos)."
+        },
+        {
           "id": "meadow",
           "who": "table",
           "text": "Baraja el mazo principal, reparte 8 cartas boca arriba en el Prado y coloca el mazo dentro del Ever Tree."
+        },
+        {
+          "id": "nlStation",
+          "who": "table",
+          "text": "Newleaf: pon 3 cartas del mazo principal boca arriba en la Estación.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "eq": [
+                  "nlMode",
+                  "full"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "nlVisitors",
+          "who": "table",
+          "text": "Newleaf: baraja las cartas de Visitante, divídelas en dos mitades y ponlas en dos montones boca arriba en el andén de visitantes de la Estación.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "eq": [
+                  "nlMode",
+                  "full"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "nlTrain",
+          "who": "table",
+          "text": "Newleaf: mete las losetas de Vagón en la bolsa, saca 3 y pon una en cada vagón vacío junto a la Estación.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "eq": [
+                  "nlMode",
+                  "full"
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -164,6 +385,60 @@
             ]
           },
           "text": "Robas 5 cartas. Rugwort no tiene mano."
+        },
+        {
+          "id": "nlGolden",
+          "who": "eachPlayer",
+          "text": "Newleaf: cada jugador coge 3 fichas de ocupado doradas.",
+          "when": {
+            "is": "newleaf"
+          },
+          "tip": "En solitario, Rugwort no recibe fichas doradas, billetes ni ficha de reserva."
+        },
+        {
+          "id": "nlTicket",
+          "who": "eachPlayer",
+          "text": "Newleaf: cada jugador coge un billete de tren por la cara de Ida.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "is": "nlTickets"
+              }
+            ]
+          }
+        },
+        {
+          "id": "nlRes",
+          "who": "eachPlayer",
+          "text": "Newleaf: cada jugador coge una ficha de reserva por la cara de la hoja.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "is": "nlReserve"
+              }
+            ]
+          }
+        },
+        {
+          "id": "nlPowers",
+          "who": "eachPlayer",
+          "text": "Poderes de jugador: da 1 carta de poder a cada jugador (si tienes poderes de otras expansiones, reparte 2 y que cada uno elija 1). Quita de la sección de Primavera del Ever Tree el primer trabajador de cada jugador: con poderes no se gana trabajador al preparar la primavera.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "is": "nlPowers"
+              }
+            ]
+          }
         }
       ]
     },
@@ -277,6 +552,128 @@
           "who": "rival"
         }
       ]
+    },
+    {
+      "id": "newleaf",
+      "title": "Newleaf",
+      "when": {
+        "is": "newleaf"
+      },
+      "items": [
+        {
+          "id": "n1",
+          "text": "Cartas de la Estación: se juegan como las del Prado. Al jugar una, cobras además la recompensa de la loseta de Vagón que tiene al lado (después de resolver la carta); aparta la loseta, saca otra de la bolsa y repón la carta. No cuentan como cartas del Prado (la Posada no las afecta).",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "eq": [
+                  "nlMode",
+                  "full"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "n2",
+          "text": "Colina (lugar compartido, 1 trabajador tuyo como máximo): descarta 3 cartas del Prado y/o la Estación, repón, coge 3 de ellas para tu mano y cobra 1 loseta de Vagón.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "eq": [
+                  "nlMode",
+                  "full"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "n3",
+          "text": "Estación (lugar compartido, 1 trabajador tuyo como máximo): descarta boca abajo 1 Visitante visible, quédate el otro visible y cobra 1 loseta de Vagón. Cada Visitante da sus puntos al final si tu ciudad cumple su requisito; si no, 0.",
+          "when": {
+            "all": [
+              {
+                "is": "newleaf"
+              },
+              {
+                "eq": [
+                  "nlMode",
+                  "full"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "n4",
+          "text": "Cartas de Newleaf (estandarte dorado): solo se pueden ocupar con fichas de ocupado doradas (máximo 3 en toda la partida; si descartas la carta, la ficha no vuelve). Excepción: puedes jugar una criatura de Newleaf poniendo una ficha normal en el Ever Tree."
+        },
+        {
+          "id": "n5",
+          "text": "Billete: como acción, voltea la Ida para mover 1 trabajador ya colocado a otro lugar (y activarlo). Desde que preparas el verano, descarta la Vuelta para hacerlo otra vez. No mueve la rana Embajadora, Grandes Criaturas ni trabajadores en lugares permanentes.",
+          "when": {
+            "is": "nlTickets"
+          }
+        },
+        {
+          "id": "n6",
+          "text": "Reserva: como acción, pon una carta del Prado o la Estación bajo tu ficha de reserva. Más adelante la juegas con 1 recurso menos y volteas la ficha a «Estación»; no se vuelve a usar hasta preparar estación. Al preparar estación puedes descartar la carta reservada.",
+          "when": {
+            "is": "nlReserve"
+          }
+        },
+        {
+          "id": "n7",
+          "text": "Rugwort con Newleaf: al preparar estación se lleva el Visitante visible de más valor (y lo puntúa entero). Cuando juegas una carta de la Estación, gana 1 ficha de punto y juega una carta. Por tus fichas doradas: la 1.ª nada, la 2.ª 2 puntos, la 3.ª 3 puntos.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        },
+        {
+          "id": "n8",
+          "text": "Rugwort y billetes: cuando uses la Ida o la Vuelta, tira el dado de 8: 1 nada; 2-3 → 1 ficha de punto; 4-5 → 2; 6-7 → juega una carta; 8 → 1 ficha de punto y juega una carta.",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "players",
+                  1
+                ]
+              },
+              {
+                "is": "nlTickets"
+              }
+            ]
+          }
+        },
+        {
+          "id": "n9",
+          "text": "Rugwort y reservas: tras jugar tu carta reservada, Rugwort juega una carta. Además revela 4 cartas del mazo: si alguna es del color de la que jugaste, Rugwort la juega (si hay varias, eliges tú) y descartas las demás.",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "players",
+                  1
+                ]
+              },
+              {
+                "is": "nlReserve"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "scoring": {
@@ -301,6 +698,24 @@
       {
         "id": "events",
         "label": "Eventos"
+      },
+      {
+        "id": "visitors",
+        "label": "Visitantes",
+        "help": "Puntos de cada Visitante cuyo requisito cumple tu ciudad.",
+        "when": {
+          "all": [
+            {
+              "is": "newleaf"
+            },
+            {
+              "eq": [
+                "nlMode",
+                "full"
+              ]
+            }
+          ]
+        }
       }
     ],
     "tiebreak": "Gana quien tenga más eventos; si persiste, quien tenga más recursos sobrantes.",

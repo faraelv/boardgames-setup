@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "id": "terraformingMars",
+  "name": "Terraforming Mars",
+  "publisher": "FryxGames / Maldito Games",
+  "sources": [
+    {
+      "title": "Reglamento Terraforming Mars",
+      "file": "Terraforming Mars.pdf"
+    },
+    {
+      "title": "Prelude – Rules (EN)",
+      "file": "Terraforming Mars - Prelude.pdf"
+    }
+  ],
+  "players": {
+    "min": 1,
+    "max": 5,
+    "default": 4
+  },
+  "options": [
+    {
+      "id": "corpEra",
+      "label": "¿Era Corporativa (partida extendida)?",
+      "type": "boolean",
+      "default": false,
+      "help": "Más larga y compleja; no recomendada para jugadores nuevos. En solitario se juega siempre con ella."
+    },
+    {
+      "id": "prelude",
+      "label": "¿Expansión Preludio?",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "preludeCards",
+      "label": "¿Usar las cartas de Preludio?",
+      "type": "boolean",
+      "default": true,
+      "when": {
+        "is": "prelude"
+      },
+      "help": "Si dices que no, solo se añaden sus 5 corporaciones y 7 proyectos."
+    },
+    {
+      "id": "preludeMix",
+      "label": "¿Repartir 1 corporación de Preludio + 1 normal a cada uno?",
+      "type": "boolean",
+      "default": false,
+      "when": {
+        "all": [
+          {
+            "is": "prelude"
+          },
+          {
+            "gte": [
+              "players",
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "draft",
+      "label": "¿Variante por descarte (draft) en la fase de Investigación?",
+      "type": "boolean",
+      "default": false,
+      "when": {
+        "gte": [
+          "players",
+          2
+        ]
+      },
+      "help": "Más interacción; no recomendada a jugadores nuevos."
+    },
+    {
+      "id": "beginners",
+      "label": "¿Hay jugadores nuevos?",
+      "type": "boolean",
+      "default": false,
+      "when": {
+        "gte": [
+          "players",
+          2
+        ]
+      },
+      "help": "Juegan con la Corporación para Principiante."
+    },
+    {
+      "id": "trSolo",
+      "label": "¿Variante TR solo (de Preludio)?",
+      "type": "boolean",
+      "default": false,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "players",
+              1
+            ]
+          },
+          {
+            "is": "prelude"
+          }
+        ]
+      },
+      "help": "En vez de terraformar, llegar a TR 63."
+    }
+  ],
+  "vars": {
+    "gens": [
+      {
+        "when": {
+          "all": [
+            {
+              "is": "prelude"
+            },
+            {
+              "is": "preludeCards"
+            }
+          ]
+        },
+        "value": 12
+      },
+      {
+        "value": 14
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "board",
+      "title": "Tablero",
+      "steps": [
+        {
+          "id": "board",
+          "who": "table",
+          "text": "Coloca el tablero en el centro. Pon las 9 losetas de océano en su casilla, los marcadores de temperatura y oxígeno en su posición inicial y el marcador de generación en el 1 de la tabla de TR."
+        },
+        {
+          "id": "supply",
+          "who": "table",
+          "text": "Deja los cubos de recurso y el resto de losetas (vegetación, ciudad y especiales) al alcance de todos."
+        },
+        {
+          "id": "deckBase",
+          "who": "table",
+          "text": "Mazo de proyectos: quita las cartas de la Era Corporativa (las del icono abajo a la izquierda), tanto proyectos como las 2 corporaciones. Baraja los proyectos y deja sitio para el descarte.",
+          "when": {
+            "not": {
+              "is": "corpEra"
+            }
+          }
+        },
+        {
+          "id": "deckCorp",
+          "who": "table",
+          "text": "Era Corporativa: usa todas las cartas, también las del icono de la Era Corporativa y sus 2 corporaciones. Baraja los proyectos y deja sitio para el descarte.",
+          "when": {
+            "is": "corpEra"
+          }
+        },
+        {
+          "id": "prelude",
+          "who": "table",
+          "text": "Preludio: baraja sus 7 proyectos en el mazo de proyectos y sus 5 corporaciones con las demás corporaciones.",
+          "when": {
+            "is": "prelude"
+          }
+        },
+        {
+          "id": "preludeDeck",
+          "who": "table",
+          "text": "Preludio: baraja las 35 cartas de Preludio en un mazo aparte.",
+          "when": {
+            "all": [
+              {
+                "is": "prelude"
+              },
+              {
+                "is": "preludeCards"
+              }
+            ]
+          }
+        },
+        {
+          "id": "soloCities",
+          "who": "table",
+          "text": "Solitario: antes de elegir cartas, pon 2 ciudades neutrales con una vegetación al lado de cada una (no son tuyas y no suben el oxígeno). Revela y descarta 4 cartas del mazo: sus costes dicen dónde van. 1.ª ciudad: cuenta casillas desde arriba a la izquierda, como se lee; 2.ª ciudad: desde abajo a la derecha. Cada vegetación: contando alrededor de su ciudad en sentido horario, empezando por la casilla de arriba a la izquierda. Sáltate las casillas donde no se pueda colocar.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        },
+        {
+          "id": "soloGen",
+          "who": "table",
+          "text": "Solitario: pon un cubo dorado en la generación {gens} de la tabla: tienes {gens} generaciones para completar la terraformación.",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "players",
+                  1
+                ]
+              },
+              {
+                "not": {
+                  "is": "trSolo"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "trSolo",
+          "who": "table",
+          "text": "TR solo: pon un cubo dorado en el 63 de la tabla de TR y otro en la generación {gens}. Tienes un proyecto estándar nuevo: Gas Amortiguador (16 M€ → +1 TR).",
+          "when": {
+            "is": "trSolo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "players",
+      "title": "Jugadores",
+      "steps": [
+        {
+          "id": "first",
+          "who": "table",
+          "text": "El jugador que haya ganado la última partida de Terraforming Mars coge el marcador de primer jugador.",
+          "when": {
+            "gte": [
+              "players",
+              2
+            ]
+          },
+          "randomizer": {
+            "type": "firstPlayer"
+          }
+        },
+        {
+          "id": "color",
+          "who": "eachPlayer",
+          "text": "Cada jugador elige color y coge un tablero de jugador. Pon tu ficha en el 20 de la tabla de TR.",
+          "when": {
+            "gte": [
+              "players",
+              2
+            ]
+          }
+        },
+        {
+          "id": "colorSolo",
+          "who": "table",
+          "text": "Elige color y coge un tablero de jugador. Pon tu ficha en el 14 de la tabla de TR (casilla «solo»).",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        },
+        {
+          "id": "prod",
+          "who": "eachPlayer",
+          "text": "Pon una ficha en el 1 de cada una de las 6 tablas de producción de tu tablero.",
+          "when": {
+            "all": [
+              {
+                "gte": [
+                  "players",
+                  2
+                ]
+              },
+              {
+                "not": {
+                  "is": "corpEra"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "prod0",
+          "who": "eachPlayer",
+          "text": "Sin producción extra: todas las tablas de producción empiezan en 0.",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "players",
+                  1
+                ]
+              },
+              {
+                "is": "corpEra"
+              }
+            ]
+          }
+        },
+        {
+          "id": "beginners",
+          "who": "eachPlayer",
+          "text": "Jugadores nuevos: cada uno recibe una Corporación para Principiante (dorso sin color) y sigue sus instrucciones: 42 M€ y 10 proyectos de mano inicial gratis. Pueden ir mirándolas mientras los demás siguen.",
+          "when": {
+            "is": "beginners"
+          }
+        },
+        {
+          "id": "corps",
+          "who": "eachPlayer",
+          "text": "Baraja las corporaciones (sin las de Principiante) y da 2 a cada jugador.",
+          "when": {
+            "not": {
+              "is": "preludeMix"
+            }
+          }
+        },
+        {
+          "id": "corpsMix",
+          "who": "eachPlayer",
+          "text": "Da a cada jugador 1 corporación de Preludio y 1 de las demás.",
+          "when": {
+            "is": "preludeMix"
+          }
+        },
+        {
+          "id": "cards",
+          "who": "eachPlayer",
+          "text": "Da 10 proyectos a cada jugador."
+        },
+        {
+          "id": "preludeDeal",
+          "who": "eachPlayer",
+          "text": "Da 4 cartas de Preludio a cada jugador.",
+          "when": {
+            "all": [
+              {
+                "is": "prelude"
+              },
+              {
+                "is": "preludeCards"
+              }
+            ]
+          }
+        },
+        {
+          "id": "choose",
+          "who": "eachPlayer",
+          "text": "A la vez, cada uno elige su corporación y qué proyectos se queda (3 M€ cada uno).",
+          "when": {
+            "not": {
+              "all": [
+                {
+                  "is": "prelude"
+                },
+                {
+                  "is": "preludeCards"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "choosePre",
+          "who": "eachPlayer",
+          "text": "A la vez, cada uno elige su corporación, qué proyectos se queda (3 M€ cada uno) y 2 de sus 4 cartas de Preludio (gratis).",
+          "when": {
+            "all": [
+              {
+                "is": "prelude"
+              },
+              {
+                "is": "preludeCards"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reveal",
+          "who": "eachPlayer",
+          "text": "En orden de turno, cada uno revela su corporación, coge sus recursos y producción iniciales y paga 3 M€ por cada proyecto que se queda. Las corporaciones descartadas vuelven a la caja y los proyectos descartados, boca abajo al descarte."
+        },
+        {
+          "id": "playPre",
+          "who": "eachPlayer",
+          "text": "Preludio: en orden de turno, cada uno juega sus 2 cartas de Preludio (se quedan en juego como cartas verdes, con sus etiquetas visibles) y descarta las otras 2. Todo esto cuenta como generación 1.",
+          "when": {
+            "all": [
+              {
+                "is": "prelude"
+              },
+              {
+                "is": "preludeCards"
+              }
+            ]
+          }
+        },
+        {
+          "id": "start",
+          "who": "table",
+          "text": "La 1.ª generación empieza directamente con la fase de Acción del primer jugador (sin orden de jugador ni investigación)."
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "id": "gen",
+      "title": "Cada generación",
+      "items": [
+        {
+          "id": "g1",
+          "text": "1. Orden de jugador: el marcador de primer jugador pasa a la izquierda y el de generación avanza 1 (no en la 1.ª generación)."
+        },
+        {
+          "id": "g2",
+          "text": "2. Investigación: cada uno roba 4 cartas y compra las que quiera a 3 M€; el resto, al descarte. Sin límite de mano (no en la 1.ª generación)."
+        },
+        {
+          "id": "g2d",
+          "text": "Draft: cada uno coge 4, se queda 1 y pasa el resto; luego 1 de 3, 1 de 2 y la última. Después decide cuáles compra. Se pasa en sentido horario en las generaciones pares y antihorario en las impares.",
+          "when": {
+            "is": "draft"
+          }
+        },
+        {
+          "id": "g3",
+          "text": "3. Acción: por turnos, 1 o 2 acciones cada vez, hasta que todos pasen. Quien pasa no vuelve a jugar esa generación."
+        },
+        {
+          "id": "g4",
+          "text": "4. Producción (todos a la vez): la energía pasa a calor; cobra M€ = TR + producción de M€ y el resto de recursos según su producción. Quita las fichas de las cartas azules usadas."
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Acciones",
+      "items": [
+        {
+          "id": "a1",
+          "text": "Jugar una carta de la mano: paga su coste (acero vale 2 M€ en edificios, titanio 3 M€ en espaciales) y cumple sus requisitos al jugarla."
+        },
+        {
+          "id": "a2",
+          "text": "Proyecto estándar (repetibles): vender patentes (descarta cartas, 1 M€ cada una), central eléctrica 11 M€ (+1 energía), asteroide 14 M€ (+1 temperatura), acuífero 18 M€ (océano), vegetación 23 M€, ciudad 25 M€ (+1 producción de M€)."
+        },
+        {
+          "id": "a3",
+          "text": "Reclamar un hito (8 M€, 5 PV): solo se reclaman 3 de 5. Terraformador (TR 35+), Alcalde (3 ciudades), Jardinero (3 vegetaciones), Constructor (8 etiquetas de edificio), Planificador (16 cartas en mano)."
+        },
+        {
+          "id": "a4",
+          "text": "Financiar una recompensa: 8, 14 y 20 M€; solo 3 de 5. Terrateniente (más losetas), Banquero (más producción de M€), Científico (más etiquetas de ciencia), Termalista (más calor), Minero (más acero + titanio)."
+        },
+        {
+          "id": "a5",
+          "text": "Acción de una carta azul (flecha roja): una vez por generación; marca la carta con una ficha."
+        },
+        {
+          "id": "a6",
+          "text": "8 plantas → loseta de vegetación (+1 oxígeno y +1 TR); junto a una loseta tuya si es posible."
+        },
+        {
+          "id": "a7",
+          "text": "8 de calor → +1 temperatura (+1 TR)."
+        }
+      ]
+    },
+    {
+      "id": "tiles",
+      "title": "Losetas",
+      "items": [
+        {
+          "id": "t1",
+          "text": "Al colocar una loseta cobras la bonificación impresa en la casilla y 2 M€ por cada océano adyacente."
+        },
+        {
+          "id": "t2",
+          "text": "Océanos solo en sus casillas reservadas. Las ciudades no pueden ir junto a otra ciudad."
+        },
+        {
+          "id": "t3",
+          "text": "Cada vez que subes temperatura, oxígeno o pones un océano, +1 TR (mientras ese parámetro no esté al máximo)."
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "title": "Fin de la partida",
+      "items": [
+        {
+          "id": "e1",
+          "text": "Termina al acabar la generación en la que océanos, temperatura y oxígeno llegan a su objetivo. Tras la producción, una última ronda para convertir plantas en vegetación (en orden de turno).",
+          "when": {
+            "gte": [
+              "players",
+              2
+            ]
+          }
+        },
+        {
+          "id": "e2",
+          "text": "Solitario: siempre {gens} generaciones. Tienes que completar la terraformación antes de acabar la {gens}; si no, pierdes. Al final puedes convertir plantas en vegetación (sin subir el oxígeno). No hay hitos ni recompensas.",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "players",
+                  1
+                ]
+              },
+              {
+                "not": {
+                  "is": "trSolo"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "e3",
+          "text": "TR solo: ganas si llegas a TR 63 en {gens} generaciones.",
+          "when": {
+            "is": "trSolo"
+          }
+        },
+        {
+          "id": "e4",
+          "text": "Comodín de Preludio: cuenta como la etiqueta que quieras para acciones (p. ej. un hito), pero no activa efectos ni puntúa al final.",
+          "when": {
+            "is": "prelude"
+          }
+        },
+        {
+          "id": "e5",
+          "text": "Varios efectos a la vez: el jugador activo elige el orden."
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "categories": [
+      {
+        "id": "tr",
+        "label": "TR final"
+      },
+      {
+        "id": "awards",
+        "label": "Recompensas",
+        "help": "5 PV al primero, 2 al segundo (no a 2 jugadores). Empates amistosos.",
+        "when": {
+          "gte": [
+            "players",
+            2
+          ]
+        }
+      },
+      {
+        "id": "milestones",
+        "label": "Hitos",
+        "help": "5 PV por cada hito reclamado.",
+        "when": {
+          "gte": [
+            "players",
+            2
+          ]
+        }
+      },
+      {
+        "id": "greenery",
+        "label": "Vegetación",
+        "help": "1 PV por cada loseta de vegetación."
+      },
+      {
+        "id": "cities",
+        "label": "Ciudades",
+        "help": "1 PV por cada vegetación adyacente a cada ciudad tuya (sea de quien sea)."
+      },
+      {
+        "id": "cards",
+        "label": "Cartas",
+        "help": "PV de cartas con recursos, de las demás (también eventos) y de las jovianas."
+      }
+    ],
+    "tiebreak": "En caso de empate gana quien tenga más M€."
+  }
+}

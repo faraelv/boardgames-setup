@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "id": "rewild",
+  "name": "Rewild: Sudamérica",
+  "publisher": "Treeceratops",
+  "sources": [
+    {
+      "title": "Rewild: South America – Rulebook (EN)",
+      "file": "Rewild.pdf"
+    }
+  ],
+  "players": {
+    "min": 1,
+    "max": 4,
+    "default": 2
+  },
+  "options": [
+    {
+      "id": "expert",
+      "label": "¿Modo Experto?",
+      "type": "boolean",
+      "default": false,
+      "help": "Son 4 módulos que se pueden usar por separado; aquí se activan todos juntos."
+    },
+    {
+      "id": "hardSolo",
+      "label": "Rival más duro (puntos ×2)",
+      "type": "boolean",
+      "default": false,
+      "when": {
+        "eq": [
+          "players",
+          1
+        ]
+      }
+    }
+  ],
+  "vars": {
+    "animalsEnd": [
+      {
+        "when": {
+          "is": "expert"
+        },
+        "value": 9
+      },
+      {
+        "value": 8
+      }
+    ],
+    "soloMult": [
+      {
+        "when": {
+          "any": [
+            {
+              "is": "hardSolo"
+            },
+            {
+              "is": "expert"
+            }
+          ]
+        },
+        "value": "×2"
+      },
+      {
+        "value": "×1,5 (redondeando arriba)"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "table",
+      "title": "Mesa",
+      "steps": [
+        {
+          "id": "board",
+          "who": "table",
+          "text": "Pon el tablero de puntuación en la mesa, donde todos vean bien las cartas expuestas."
+        },
+        {
+          "id": "supply",
+          "who": "table",
+          "text": "Deja a mano la reserva común: minerales, agua, semillas, losetas de bioma, árboles altos, marcadores de animal y los meeples de animal en rama."
+        },
+        {
+          "id": "exMeeples",
+          "who": "table",
+          "text": "Modo Experto: deja también los 24 meeples de animal del modo Experto junto a los de rama.",
+          "when": {
+            "is": "expert"
+          }
+        },
+        {
+          "id": "decksBase",
+          "who": "table",
+          "text": "Devuelve a la caja las cartas marcadas «EX» de los tres mazos (Fauna, Depredación y Plantas). Baraja cada mazo por separado y ponlo en su hueco del tablero.",
+          "when": {
+            "not": {
+              "is": "expert"
+            }
+          }
+        },
+        {
+          "id": "decksEx",
+          "who": "table",
+          "text": "Modo Experto: las 24 cartas Experto sustituyen a las 14 de Fauna y 10 de Depredación con el mismo animal (retira las normales). Añade las 7 cartas de Planta Experto. Baraja cada mazo y ponlo en su hueco.",
+          "when": {
+            "is": "expert"
+          }
+        },
+        {
+          "id": "reveal",
+          "who": "table",
+          "text": "Revela 5 cartas de Fauna, 3 de Depredación y 3 de Plantas en sus espacios del tablero."
+        }
+      ]
+    },
+    {
+      "id": "players",
+      "title": "Jugadores",
+      "steps": [
+        {
+          "id": "pboard",
+          "who": "eachPlayer",
+          "text": "Cada jugador coge un tablero personal por la cara Básica, con hueco a su derecha para las cartas que atraiga.",
+          "when": {
+            "not": {
+              "is": "expert"
+            }
+          }
+        },
+        {
+          "id": "pboardEx",
+          "who": "eachPlayer",
+          "text": "Modo Experto: cada jugador usa la cara Experto de su tablero personal, con hueco a su derecha para las cartas.",
+          "when": {
+            "is": "expert"
+          }
+        },
+        {
+          "id": "cards",
+          "who": "eachPlayer",
+          "text": "Cada jugador coge sus 7 cartas de jugador (6 de acción y 1 de Cosecha), los 4 marcadores de su color (uno a la casilla de salida del marcador) y una carta de resumen."
+        },
+        {
+          "id": "res",
+          "who": "eachPlayer",
+          "text": "Recursos iniciales: 4 minerales, 4 aguas y 1 semilla. Nunca puedes tener más de 10 de un mismo recurso; lo que sobre se pierde."
+        },
+        {
+          "id": "first",
+          "who": "table",
+          "text": "Empieza quien haya visto un animal salvaje más recientemente, o sortéalo aquí. Se queda la ficha de jugador inicial toda la partida.",
+          "when": {
+            "gte": [
+              "players",
+              2
+            ]
+          },
+          "randomizer": {
+            "type": "firstPlayer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solo",
+      "title": "Rival automático (solitario)",
+      "when": {
+        "eq": [
+          "players",
+          1
+        ]
+      },
+      "steps": [
+        {
+          "id": "soloSetup",
+          "who": "table",
+          "text": "Prepara un segundo jugador como rival: tablero por la cara Básica (siempre, aunque tú juegues en Experto), recursos iniciales y sus 7 cartas."
+        },
+        {
+          "id": "soloDeck",
+          "who": "table",
+          "text": "Baraja boca abajo sus 6 cartas de acción, gira 180° las dos últimas (para que queden del revés) y vuelve a barajar. Pon ese mazo encima de su carta de Cosecha."
+        },
+        {
+          "id": "soloScore",
+          "who": "table",
+          "text": "Al final, su puntuación se multiplica por {soloMult}. En caso de empate gana el rival."
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "id": "turn",
+      "title": "Tu turno",
+      "items": [
+        {
+          "id": "t1",
+          "text": "1. Juega obligatoriamente 1 carta de jugador. Si es de acción, haz UNA de sus dos acciones y déjala delante de ti con esa acción hacia arriba: no vuelve a la mano hasta que cosechas."
+        },
+        {
+          "id": "t2",
+          "text": "Cosecha: recuperas todas las cartas, ganas 1 agua y semillas según tus losetas (3 por Selva, ½ por Pradera/Humedal y ½ por Matorral, redondeando arriba). Si cosechas, ese turno no atraes cartas."
+        },
+        {
+          "id": "t3",
+          "text": "2. Opcional (si no cosechaste): atrae cartas del tablero en el orden que quieras: Fauna sin límite (hasta las 5 visibles), máximo 1 de Depredación y máximo 1 de Planta."
+        },
+        {
+          "id": "t4",
+          "text": "Reposición: antes de cada turno, las cartas se desplazan hacia la derecha para llenar huecos y los vacíos se rellenan desde el mazo; las nuevas siempre quedan a la izquierda."
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Cartas de acción",
+      "items": [
+        {
+          "id": "a1",
+          "text": "Matorral (arriba, en ambas): paga 1 mineral y 1 agua y coloca 1 loseta de Matorral. Abajo: o bien coge 3 minerales y retira la Planta más a la derecha, o bien amplía cada Matorral que quieras con 1 loseta de extensión (gratis, necesita hueco al lado)."
+        },
+        {
+          "id": "a2",
+          "text": "Pradera (arriba): paga 2 minerales y 2 aguas y coloca 1 Pradera. Abajo: o bien coge 3 aguas y retira la Depredación más a la derecha, o bien mejora (árboles altos o voltear Praderas a Humedal)."
+        },
+        {
+          "id": "a3",
+          "text": "Selva (arriba): paga 3 minerales y 2 aguas y coloca 1 Selva. Abajo: o bien coge 3 semillas y retira la Fauna más a la derecha, o bien mejora: 1 árbol alto por Selva pagando 1 agua cada uno, o voltear Praderas a Humedal pagando 1 agua cada una."
+        },
+        {
+          "id": "a4",
+          "text": "Colocar losetas: en cualquier casilla libre del tablero, no hace falta que toque a otras. Los iconos de mineral o agua impresos rebajan el coste (lo que sobre se pierde). En estrellas: 1 PV por estrella con Matorral, 2 con Pradera y 3 con Selva."
+        },
+        {
+          "id": "a5",
+          "text": "Descuentos por vecinos: cada Matorral adyacente rebaja 1 mineral, cada Pradera 1 agua y cada Humedal 2 aguas (una loseta solo cuenta una vez aunque toque por dos lados)."
+        },
+        {
+          "id": "a6",
+          "text": "Árbol alto: segunda capa de la Selva (un animal en el suelo y otro en el árbol). Si pones árbol en una Selva con meeple de rama, el meeple sube al árbol y ganas 4 PV; también 4 PV si luego atraes un animal de árbol directamente a un árbol libre."
+        }
+      ]
+    },
+    {
+      "id": "attract",
+      "title": "Atraer cartas",
+      "items": [
+        {
+          "id": "c1",
+          "text": "Fauna: necesitas tantas casillas libres, contiguas y del mismo bioma como pida la carta para ese bioma. Ponla en la columna de ese bioma (ya no cambia) y marca las casillas con marcadores (o el meeple de rama si es de árbol). Los efectos instantáneos se puntúan ya."
+        },
+        {
+          "id": "c2",
+          "text": "Depredación: colócala encima de un animal del tipo que indica y que viva en un bioma donde el depredador también pueda vivir. Puntúa al momento. El animal «comido» pierde su efecto final y deja de contar como animal, pero sigue contando para completar el bioma."
+        },
+        {
+          "id": "c3",
+          "text": "Planta: paga las semillas indicadas y ponla en uno de los biomas resaltados."
+        },
+        {
+          "id": "c4",
+          "text": "Bioma completo (planta + insecto + herbívoro + depredador, aunque esté comido): 6 PV al momento, una vez por bioma; márcalo con un marcador.",
+          "when": {
+            "not": {
+              "is": "expert"
+            }
+          }
+        },
+        {
+          "id": "c5",
+          "text": "Modo Experto: completar un bioma no da 6 PV, sino que puedes reactivar 1 carta con efecto instantáneo de ese bioma (una vez por bioma).",
+          "when": {
+            "is": "expert"
+          }
+        },
+        {
+          "id": "c6",
+          "text": "Modo Experto: si tus losetas forman la composición dibujada en una carta Experto que tengas (en cualquier orientación), pon su meeple en el centro y gana los PV indicados.",
+          "when": {
+            "is": "expert"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "title": "Final de partida",
+      "items": [
+        {
+          "id": "e1",
+          "text": "Se activa cuando alguien tiene {animalsEnd} animales visibles (Fauna y Depredación; los comidos y las plantas no cuentan), llena su tablero o se revela la última carta del mazo de Fauna."
+        },
+        {
+          "id": "e2",
+          "text": "Se termina la ronda en curso y se juega una ronda final más. Después cada uno puntúa sus efectos de final de partida."
+        },
+        {
+          "id": "s1",
+          "text": "Rival: roba su carta. Hace la acción de arriba; si no puede, la de abajo; si no puede ninguna, deja la carta y roba otra. Si sale Cosecha, cosecha y rebaraja su mazo como al principio. Al coger recursos retira 2 cartas en vez de 1.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "text": "Rival: coloca losetas llenando columnas de izquierda a derecha y de arriba abajo. Atrae en orden Planta, Fauna (todas las que pueda, sin exigir contigüidad; prefiere efectos de nivel más alto) y Depredación (solo si puede comerse un animal con efecto instantáneo).",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "notes": "Los PV durante la partida se llevan en el marcador; aquí añade lo que llevabas y los efectos finales.",
+    "categories": [
+      {
+        "id": "track",
+        "label": "PV en el marcador",
+        "help": "Puntos acumulados durante la partida (instantáneos, depredación, biomas, estrellas, árboles…)."
+      },
+      {
+        "id": "endfx",
+        "label": "Efectos de final de partida",
+        "help": "Suma los efectos finales de tus cartas de Fauna y Planta no comidas."
+      }
+    ],
+    "tiebreak": "Más biomas completados; después, más losetas de Selva + árboles altos. Si sigue el empate, ganan los dos.",
+    "rival": {
+      "label": "Rival automático",
+      "when": {
+        "eq": [
+          "players",
+          1
+        ]
+      }
+    }
+  }
+}

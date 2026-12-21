@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "id": "brassBirmingham",
+  "name": "Brass: Birmingham",
+  "publisher": "Roxley / Maldito Games",
+  "sources": [
+    {
+      "title": "Brass: Birmingham – Reglamento (ES)",
+      "file": "Brass Birmingham.pdf"
+    }
+  ],
+  "players": {
+    "min": 2,
+    "max": 4,
+    "default": 3
+  },
+  "options": [
+    {
+      "id": "intro",
+      "label": "¿Partida introductoria? (solo Era de los Canales)",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "vars": {
+    "rounds": [
+      {
+        "when": {
+          "eq": [
+            "players",
+            4
+          ]
+        },
+        "value": 8
+      },
+      {
+        "when": {
+          "eq": [
+            "players",
+            3
+          ]
+        },
+        "value": 9
+      },
+      {
+        "value": 10
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "table",
+      "title": "Tablero",
+      "steps": [
+        {
+          "id": "board",
+          "who": "table",
+          "text": "Coloca el tablero por la cara de día o de noche (solo cambia el arte)."
+        },
+        {
+          "id": "remove",
+          "who": "table",
+          "text": "Devuelve a la caja las cartas y las losetas de Mercader que indiquen más jugadores que los que sois (el icono está abajo a la derecha de las cartas y arriba en las losetas).",
+          "when": {
+            "lte": [
+              "players",
+              3
+            ]
+          }
+        },
+        {
+          "id": "locs2",
+          "who": "table",
+          "text": "Con 2 jugadores no entran en el mazo las cartas de las ubicaciones con cartel azul ni turquesa.",
+          "when": {
+            "eq": [
+              "players",
+              2
+            ]
+          }
+        },
+        {
+          "id": "locs3",
+          "who": "table",
+          "text": "Con 3 jugadores no entran en el mazo las cartas de las ubicaciones con cartel turquesa.",
+          "when": {
+            "eq": [
+              "players",
+              3
+            ]
+          }
+        },
+        {
+          "id": "wild",
+          "who": "table",
+          "text": "Separa las cartas Comodín de Ubicación y Comodín de Industria y ponlas boca arriba en 2 de las áreas de robo."
+        },
+        {
+          "id": "deck",
+          "who": "table",
+          "text": "Baraja el resto de cartas y ponlas boca abajo en la tercera área: es el Mazo."
+        },
+        {
+          "id": "merch",
+          "who": "table",
+          "text": "Baraja las losetas de Mercader y pon 1 boca arriba en cada espacio de Mercader marcado con vuestro número de jugadores (en los bordes del tablero).",
+          "tip": "Con 2 jugadores quedan vacíos Warrington y Nottingham; con 3, Nottingham."
+        },
+        {
+          "id": "beer",
+          "who": "table",
+          "text": "Pon 1 barril de cerveza en cada espacio de barril junto a una loseta de Mercader que no esté vacía."
+        },
+        {
+          "id": "coal",
+          "who": "table",
+          "text": "Mercado de Carbón: 1 cubo negro en cada espacio, dejando libre uno de los de £1."
+        },
+        {
+          "id": "iron",
+          "who": "table",
+          "text": "Mercado de Hierro: 1 cubo naranja en cada espacio, dejando libres los dos de £1."
+        },
+        {
+          "id": "supply",
+          "who": "table",
+          "text": "El resto de cubos y barriles forman la Reserva General; el dinero, el Banco."
+        }
+      ]
+    },
+    {
+      "id": "players",
+      "title": "Jugadores",
+      "steps": [
+        {
+          "id": "pboard",
+          "who": "eachPlayer",
+          "text": "Cada jugador coge un tablero personal, £17 del Banco y una loseta de personaje de su color."
+        },
+        {
+          "id": "tiles",
+          "who": "eachPlayer",
+          "text": "Coloca tus losetas de Enlace delante de ti y apila tus losetas de Industria en sus casillas del tablero personal, con la cara de la mitad superior negra hacia abajo."
+        },
+        {
+          "id": "markers",
+          "who": "eachPlayer",
+          "text": "Marcador de PV en la casilla 0 del registro y marcador de Ingresos en la casilla 10."
+        },
+        {
+          "id": "hand",
+          "who": "eachPlayer",
+          "text": "Roba 8 cartas (tu mano, en secreto) y 1 más boca abajo, que inicia tu pila de descarte."
+        },
+        {
+          "id": "order",
+          "who": "table",
+          "text": "Baraja las losetas de personaje y colócalas al azar en el registro de Orden de Turno.",
+          "randomizer": {
+            "type": "firstPlayer"
+          }
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "id": "turn",
+      "title": "Tu turno",
+      "items": [
+        {
+          "id": "t1",
+          "text": "Haz 2 acciones (solo 1 en la primera ronda de la Era de los Canales). Cada acción gasta 1 carta de tu mano; los comodines vuelven a su montón. Puedes repetir la misma acción."
+        },
+        {
+          "id": "t2",
+          "text": "Todo el dinero que gastes va sobre tu loseta de personaje (no al Banco). Al acabar, roba hasta tener 8 cartas mientras quede mazo."
+        },
+        {
+          "id": "t3",
+          "text": "Hay {rounds} rondas por era. Pasar está permitido, pero igualmente descartas 1 carta por acción no hecha."
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Acciones",
+      "items": [
+        {
+          "id": "a1",
+          "text": "Construir: descarta una carta de Ubicación (cualquier industria en esa ciudad, aunque no esté en tu red) o de Industria (esa industria en un lugar de tu red). Coloca la loseta de nivel más bajo de esa industria: primero en un espacio con solo su icono, si no en uno compartido. Paga su coste y el carbón y hierro que pida."
+        },
+        {
+          "id": "a2",
+          "text": "Al construir Mina o Fundición: pon sus cubos encima. Si la mina está conectada a un Mercader (o siempre, en la fundición), mueve todos los cubos que quepan a su mercado, de los espacios caros a los baratos, cobrando cada uno. Si se vacía, gírala y sube ingresos."
+        },
+        {
+          "id": "a3",
+          "text": "Cervecería: 1 barril si la construyes en la Era de los Canales, 2 en la Ferroviaria."
+        },
+        {
+          "id": "a4",
+          "text": "Enlazar: junto a tu red. Canales: solo en la Era de los Canales, £3. Ferrocarril: solo en la Ferroviaria, £5 y 1 carbón cada uno; o 2 vías por £15 + 2 carbones + 1 cerveza de una cervecería."
+        },
+        {
+          "id": "a5",
+          "text": "Desarrollar: retira 1 o 2 losetas de nivel más bajo de tu tablero personal, pagando 1 hierro por loseta. Las alfarerías con bombilla no se pueden desarrollar."
+        },
+        {
+          "id": "a6",
+          "text": "Vender: elige Algodoneras, Fábricas o Alfarerías sin girar conectadas a un Mercader que compre ese producto, consume la cerveza que indiquen y gíralas (subes ingresos). Puedes vender varias en una misma acción. Con la cerveza del Mercader ganas su bonificación."
+        },
+        {
+          "id": "a7",
+          "text": "Préstamo: £30 y retrocede 3 niveles de ingresos (no por debajo de -10). Nunca se devuelve."
+        },
+        {
+          "id": "a8",
+          "text": "Explorar: descarta 3 cartas en total y coge 1 Comodín de Ubicación y 1 de Industria (no si ya tienes un comodín en la mano)."
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "title": "Recursos",
+      "items": [
+        {
+          "id": "r1",
+          "text": "Carbón: hace falta conexión. Gratis de la mina sin girar más cercana (de cualquiera); si no hay, compra al mercado si estás conectado a un Mercader (vacío: £8 cada uno)."
+        },
+        {
+          "id": "r2",
+          "text": "Hierro: no hace falta conexión. Gratis de cualquier fundición sin girar; si no hay, compra al mercado (vacío: £6 cada uno)."
+        },
+        {
+          "id": "r3",
+          "text": "Cerveza: de tus cervecerías sin conexión; de las de rivales o del Mercader (solo al vender), con conexión."
+        },
+        {
+          "id": "r4",
+          "text": "Tu red: ciudades con tus industrias o junto a tus enlaces. Sin nada en el tablero, puedes construir o enlazar en cualquier sitio."
+        },
+        {
+          "id": "r5",
+          "text": "Era de los Canales: máximo 1 industria tuya por ciudad. No construyas losetas marcadas con el icono de la era contraria (las de nivel 1 no entran en la Ferroviaria, salvo la alfarería)."
+        },
+        {
+          "id": "r6",
+          "text": "Reedificar: puedes sustituir una loseta tuya por otra de nivel superior del mismo tipo; la de un rival solo si es Mina o Fundición y no queda ese recurso en todo el tablero ni en el mercado."
+        }
+      ]
+    },
+    {
+      "id": "round",
+      "title": "Fin de ronda",
+      "items": [
+        {
+          "id": "o1",
+          "text": "Nuevo orden: juega primero quien menos gastó (empates: se mantiene el orden). Devuelve el dinero gastado al Banco."
+        },
+        {
+          "id": "o2",
+          "text": "Ingresos: cobra tu nivel de ingresos (en la última ronda de la partida no). Si es negativo y no puedes pagar, vende industrias por la mitad de su coste; si aún falta, pierde 1 PV por cada £1."
+        }
+      ]
+    },
+    {
+      "id": "era",
+      "title": "Fin de era",
+      "items": [
+        {
+          "id": "e1",
+          "text": "Puntúa cada enlace: 1 PV por cada icono de enlace de las ciudades que une; después se retiran del tablero."
+        },
+        {
+          "id": "e2",
+          "text": "Puntúa los PV de tus industrias giradas (las no giradas no dan nada)."
+        },
+        {
+          "id": "e3",
+          "text": "Solo tras la Era de los Canales: retira del tablero las industrias de nivel 1, rellena los barriles de los Mercaderes y baraja todas las pilas de descarte para formar el nuevo mazo.",
+          "when": {
+            "not": {
+              "is": "intro"
+            }
+          }
+        },
+        {
+          "id": "e4",
+          "text": "Partida introductoria: tras puntuar la Era de los Canales, suma 1 PV por cada £4 (máx. 15), tu nivel de ingresos en PV (resta si es negativo) y vuelve a puntuar tus industrias de nivel 2 o superior.",
+          "when": {
+            "is": "intro"
+          }
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "notes": "Los PV se llevan en el registro del tablero; esta hoja sirve para anotarlos por era y no perderse al pasar de 100.",
+    "categories": [
+      {
+        "id": "canalLinks",
+        "label": "Canales: enlaces"
+      },
+      {
+        "id": "canalInd",
+        "label": "Canales: industrias"
+      },
+      {
+        "id": "railLinks",
+        "label": "Ferrocarril: enlaces",
+        "when": {
+          "not": {
+            "is": "intro"
+          }
+        }
+      },
+      {
+        "id": "railInd",
+        "label": "Ferrocarril: industrias",
+        "when": {
+          "not": {
+            "is": "intro"
+          }
+        }
+      },
+      {
+        "id": "introMoney",
+        "label": "Dinero (1 por cada £4, máx. 15)",
+        "when": {
+          "is": "intro"
+        },
+        "inputs": [
+          {
+            "id": "m",
+            "label": "Dinero (£)",
+            "mult": 1
+          }
+        ],
+        "divide": 4,
+        "max": 15
+      },
+      {
+        "id": "introIncome",
+        "label": "Nivel de ingresos",
+        "when": {
+          "is": "intro"
+        }
+      },
+      {
+        "id": "introInd",
+        "label": "Industrias de nivel 2+ (otra vez)",
+        "when": {
+          "is": "intro"
+        }
+      },
+      {
+        "id": "other",
+        "label": "Otros (bonificaciones de cerveza, penalizaciones)",
+        "help": "PV de los Mercaderes con cerveza y los perdidos por no poder pagar."
+      }
+    ],
+    "tiebreak": "Más nivel de ingresos; después, más dinero. Si persiste, empate."
+  }
+}

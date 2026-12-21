@@ -87,3 +87,7 @@ npm run serve      # construir y servir en http://localhost:4173
 - **La corona del viejo rey**: rango 2–4 asumido (el reglamento no lo indica) y sin modo solitario (va en otro cuadernillo).
 - **Concordia**: la hoja de Inicio rápido (preparación) no está en el proyecto; la preparación sale de un resumen en línea y de lo que conocemos del juego. Revisar en la primera partida.
 - **Ethnos (2.ª edición)**: manual solo en inglés; nombres de clanes y términos traducidos por nosotros (Grupo, Líder, Reserva de aliados, Era, Prestigio).
+- **Terraforming Mars + Preludio**: el manual de Preludio está en inglés; términos traducidos por nosotros. Los proyectos estándar y sus costes salen del manual base.
+- **Brass: Birmingham**: el PDF es escaneado (texto sacado por OCR); revisar la guía en la primera partida.
+- **Rewild: Sudamérica**: manual solo en inglés; nombres de biomas y cartas traducidos por nosotros. El modo Experto se activa entero (sus 4 módulos se pueden usar por separado).
+- **Everdell: Newleaf**: manual en inglés; los nombres de lugares y fichas de la expansión están traducidos por nosotros. Sin las cartas de evento especial detalladas.

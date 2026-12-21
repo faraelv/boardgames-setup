@@ -543,6 +543,7 @@ function renderScoreTab({ ctx, scoring }) {
     const n = x => Number(d[x.id]) || 0;
     let v = c.inputs.filter(x => !x.factor).reduce((t, x) => t + n(x) * (x.mult ?? 1), 0);
     if (c.divide) v = Math.floor(v / c.divide);
+    if (c.max != null) v = Math.min(v, c.max);
     return c.inputs.filter(x => x.factor).reduce((t, x) => t * n(x), v);
   };
   const val = (c, p) => c.inputs ? calcVal(c, p) : Number(data[c.id]?.[p]) || 0;
