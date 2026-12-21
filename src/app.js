@@ -78,7 +78,14 @@ function render() {
   app.replaceChildren();
   prog.hidden = !(state.view === 'guide' && state.tab === 'setup');
   ({ list: renderList, questions: renderQuestions, guide: renderGuide })[state.view]();
+  if (state.view !== 'list') app.append(askButton());
   syncWakeLock();
+}
+
+/* ---------- botón de dudas: abre el proyecto «Juegos de mesa» en Claude ---------- */
+const ASK_URL = 'https://claude.ai/project/019e226d-512e-7121-8634-54acc27e83cb';
+function askButton() {
+  return el('a', { class: 'askFab', href: ASK_URL, target: '_blank', rel: 'noopener', 'aria-label': 'Preguntar una duda de reglas a Claude', title: 'Preguntar una duda' }, '?');
 }
 
 /* ---------- pantalla siempre encendida mientras se sigue la guía ---------- */

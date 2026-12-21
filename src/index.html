@@ -208,6 +208,9 @@ section.sec h2 .n { font-size: 13px; color: var(--muted); font-family: var(--bod
 .guest .x { min-width: 0; width: 30px; padding: 9px 0; border-style: dashed; }
 .go:disabled { opacity: .45; }
 .ghost { border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; padding: 12px 20px; font-weight: 700; }
+.askFab { position: fixed; z-index: 12; right: max(18px, env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: var(--display); font-size: 28px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(10, 14, 24, .25); }
+.askFab:active { transform: scale(.95); }
+#app:has(.askFab) { padding-bottom: 84px; }
 .tabs { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 62px); z-index: 4; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: var(--bg); padding: 4px; border: 1px solid var(--line); border-radius: 12px; margin: 4px 0 8px; }
 .tabs button { border: 0; background: none; border-radius: 9px; padding: 9px 6px; font-weight: 700; color: var(--muted); }
 .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(10, 14, 24, .12); }
