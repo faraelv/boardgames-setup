@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "cervezaPan",
+  "name": "Cerveza y Pan",
+  "publisher": "Deep Print Games",
+  "sources": [
+    {
+      "title": "Cerveza y Pan – Reglamento",
+      "file": "Cerveza y Pan.pdf"
+    }
+  ],
+  "players": {
+    "min": 2,
+    "max": 2,
+    "default": 2
+  },
+  "options": [],
+  "vars": {},
+  "sections": [
+    {
+      "id": "table",
+      "title": "Mesa",
+      "steps": [
+        {
+          "id": "board",
+          "who": "table",
+          "text": "Pon el tablero en horizontal entre los dos: cada uno tiene su lado (almacén, panadería, cervecería y ranuras de mejora); campos y río son compartidos."
+        },
+        {
+          "id": "deck",
+          "who": "table",
+          "text": "Baraja las 60 cartas en un único mazo junto al tablero (al lado del bosque con lago, en el lado del jugador B) y deja hueco para el descarte y para las 3 cartas de intercambio."
+        },
+        {
+          "id": "supply",
+          "who": "table",
+          "text": "Haz una reserva común con los 5 recursos: agua (azul), trigo (amarillo), cebada (marrón), centeno (naranja) y lúpulo (verde)."
+        },
+        {
+          "id": "year",
+          "who": "table",
+          "text": "Pon el marcador de año en la primera casilla del calendario."
+        },
+        {
+          "id": "first",
+          "who": "table",
+          "text": "Elegid jugador inicial (o sortéalo aquí) y dale el molino.",
+          "randomizer": {
+            "type": "firstPlayer"
+          }
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "id": "years",
+      "title": "Seis años",
+      "items": [
+        {
+          "id": "y1",
+          "text": "Años 1, 3 y 5 fértiles; años 2, 4 y 6 secos. Cada año: siembra, cartas, acción y molino."
+        },
+        {
+          "id": "y2",
+          "text": "Siembra fértil: añade 7 trigos, 8 cebadas, 6 centenos, 6 lúpulos y toda el agua de la reserva al río."
+        },
+        {
+          "id": "y3",
+          "text": "Siembra seca: deja cada campo con 5 trigos, 4 cebadas, 4 centenos y 4 lúpulos (añadiendo o quitando) y toda el agua de la reserva al río."
+        },
+        {
+          "id": "y4",
+          "text": "Cartas en año fértil: 5 cartas a cada uno (primero al del molino). Cada uno juega 1 carta, empezando el del molino, y después intercambiáis las manos; repetid hasta jugarlas todas."
+        },
+        {
+          "id": "y5",
+          "text": "Cartas en año seco: recupera a tu mano las cartas que jugaste para cosechar el año anterior y roba hasta 5. Pon 3 cartas de intercambio boca arriba. Jugáis alternando, sin intercambiar manos."
+        },
+        {
+          "id": "y6",
+          "text": "Intercambio (año seco): en vez de jugar una carta de tu mano, cámbiala por una de intercambio y juega esa al momento."
+        },
+        {
+          "id": "y7",
+          "text": "Molino: pasa a quien tenga menos recursos almacenados (en empate, al que no lo tenía). En año seco, descarta las cartas de intercambio y las de cosecha de ese año. Avanza el año."
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Acciones (juega 1 carta para una)",
+      "items": [
+        {
+          "id": "a1",
+          "text": "Cosechar: pon la carta en tu columna de cosecha. De cada recurso que muestre ESA carta, coge del tablero tantas fichas como sumen todas las cartas de tu columna."
+        },
+        {
+          "id": "a2",
+          "text": "Almacén: 9 huecos de inicio, 1 ficha por hueco. Si te sobran, eliges qué guardar y ofreces el resto al rival, que puede quedarse lo que le quepa; lo demás vuelve a la reserva."
+        },
+        {
+          "id": "a3",
+          "text": "Producir y vender: pon la carta de cerveza en tu cervecería o la de pan en tu panadería, paga los recursos de su receta y déjala boca abajo (vendida). Solo cabe 1 carta en cada sitio."
+        },
+        {
+          "id": "a4",
+          "text": "Mejorar y limpiar: mete la carta bajo tu ranura de mejora correspondiente (sin límite). Después retira las cartas vendidas de tu cervecería y panadería y déjalas boca abajo junto al tablero."
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "title": "Final",
+      "items": [
+        {
+          "id": "e1",
+          "text": "Tras el 6.º año, suma las monedas de tus cartas de cerveza vendidas y, aparte, las de pan; añade lo que den tus mejoras."
+        },
+        {
+          "id": "e2",
+          "text": "Tu puntuación es la MENOR de las dos. Puedes mirar tus cartas vendidas, pero no las del rival."
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "total": "min",
+    "notes": "El total es la menor de las dos columnas.",
+    "categories": [
+      {
+        "id": "beer",
+        "label": "Cerveza (monedas + mejoras)"
+      },
+      {
+        "id": "bread",
+        "label": "Pan (monedas + mejoras)"
+      }
+    ],
+    "tiebreak": "Gana quien tenga más en su otro producto; si persiste, quien no tenga el molino."
+  }
+}

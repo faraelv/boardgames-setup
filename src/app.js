@@ -547,7 +547,9 @@ function renderScoreTab({ ctx, scoring }) {
     return c.inputs.filter(x => x.factor).reduce((t, x) => t * n(x), v);
   };
   const val = (c, p) => c.inputs ? calcVal(c, p) : Number(data[c.id]?.[p]) || 0;
-  const totals = () => players.map((p, i) => ({ name: p, total: scoring.categories.reduce((t, c) => t + (c.negative ? -1 : 1) * val(c, i), 0) }));
+  const sumOf = i => scoring.categories.reduce((t, c) => t + (c.negative ? -1 : 1) * val(c, i), 0);
+  const minOf = i => Math.min(...scoring.categories.map(c => val(c, i)));
+  const totals = () => players.map((p, i) => ({ name: p, total: scoring.total === 'min' ? minOf(i) : sumOf(i) }));
   const board = el('div', { class: 'scoreBoard' });
   const drawBoard = () => {
     const t = totals(), best = Math.max(...t.map(x => x.total));

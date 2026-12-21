@@ -104,6 +104,7 @@ export function generateGuide(game, answers = {}) {
     scoring = {
       categories: sc.categories.filter(c => evalCondition(c.when, ctx))
         .map(c => ({ ...c, label: fill(c.label, ctx), help: fill(c.help, ctx) })),
+      total: sc.total || 'sum',
       tiebreak: fill(sc.tiebreak, ctx),
       notes: fill(sc.notes, ctx),
       rival: sc.rival && evalCondition(sc.rival.when, ctx) ? fill(sc.rival.label, ctx) : null,

@@ -91,3 +91,6 @@ npm run serve      # construir y servir en http://localhost:4173
 - **Brass: Birmingham**: el PDF es escaneado (texto sacado por OCR); revisar la guía en la primera partida.
 - **Rewild: Sudamérica**: manual solo en inglés; nombres de biomas y cartas traducidos por nosotros. El modo Experto se activa entero (sus 4 módulos se pueden usar por separado).
 - **Everdell: Newleaf**: manual en inglés; los nombres de lugares y fichas de la expansión están traducidos por nosotros. Sin las cartas de evento especial detalladas.
+- **Harmonies + Crescendo**: las puntuaciones de árboles, montañas y río salen de los iconos del manual (1/3/7 y 0-2-5-8-11-15). La tabla de soles del solitario no está copiada: se consulta en el cuadernillo.
+- **The White Castle Duel**: el PDF es escaneado (OCR); la colocación fija de la primera partida remite a la imagen del reglamento.
+- **Cerveza y Pan**: la hoja de puntos usa el total «menor de las dos columnas» (`scoring.total: "min"`).

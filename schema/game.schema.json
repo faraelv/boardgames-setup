@@ -256,6 +256,10 @@
             }
           }
         },
+        "total": {
+          "enum": ["sum", "min"],
+          "description": "Cómo se calcula el total: suma de categorías (por defecto) o la menor de ellas."
+        },
         "tiebreak": {
           "type": "string"
         },

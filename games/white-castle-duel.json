@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "id": "whiteCastleDuel",
+  "name": "The White Castle Duel",
+  "publisher": "Devir",
+  "sources": [
+    {
+      "title": "The White Castle Duel – Reglamento",
+      "file": "The White Castle Duel.pdf"
+    }
+  ],
+  "players": {
+    "min": 2,
+    "max": 2,
+    "default": 2
+  },
+  "options": [
+    {
+      "id": "firstGame",
+      "label": "¿Primera partida?",
+      "type": "boolean",
+      "default": false,
+      "help": "Las losetas se colocan como en la imagen del reglamento en vez de al azar."
+    }
+  ],
+  "vars": {},
+  "sections": [
+    {
+      "id": "table",
+      "title": "Tablero",
+      "steps": [
+        {
+          "id": "board",
+          "who": "table",
+          "text": "Coloca el tablero principal al alcance de los dos."
+        },
+        {
+          "id": "influence",
+          "who": "table",
+          "text": "Baraja todas las cartas de influencia y haz 3 mazos de 12; pon uno en cada espacio del castillo con el coste a la vista."
+        },
+        {
+          "id": "training",
+          "who": "table",
+          "text": "Baraja por separado los campos de entrenamiento básico y de élite y pon 1 de cada tipo al azar en su sitio. El resto, a la caja.",
+          "when": {
+            "not": {
+              "is": "firstGame"
+            }
+          }
+        },
+        {
+          "id": "lamps",
+          "who": "table",
+          "text": "Baraja las cartas de lámpara y revela 3 a la izquierda del mazo."
+        },
+        {
+          "id": "random",
+          "who": "table",
+          "text": "Coloca al azar las 6 losetas de activación y las 6 de localización en sus espacios.",
+          "when": {
+            "not": {
+              "is": "firstGame"
+            }
+          }
+        },
+        {
+          "id": "social",
+          "who": "table",
+          "text": "Baraja las losetas de ascensión social y pon 2 a cada lado del castillo, con la cara que coincida con el color impreso. Sobran 2.",
+          "when": {
+            "not": {
+              "is": "firstGame"
+            }
+          }
+        },
+        {
+          "id": "gardens",
+          "who": "table",
+          "text": "Baraja los jardines: 3 al azar por la cara de piedras y 3 por la de plantas en sus espacios. Sobran 2.",
+          "when": {
+            "not": {
+              "is": "firstGame"
+            }
+          }
+        },
+        {
+          "id": "firstTiles",
+          "who": "table",
+          "text": "Primera partida: coloca los campos de entrenamiento, losetas de activación y localización, ascensión social y jardines como en la imagen del reglamento (págs. 4-5).",
+          "when": {
+            "is": "firstGame"
+          }
+        },
+        {
+          "id": "goods",
+          "who": "table",
+          "text": "Baraja boca abajo las mercancías comunes y las valiosas por separado y pon cada pila boca arriba (mostrando su recompensa): comunes a la izquierda, valiosas a la derecha."
+        },
+        {
+          "id": "courtiers",
+          "who": "table",
+          "text": "Pon los cortesanos de los dos en la puerta del castillo."
+        },
+        {
+          "id": "supply",
+          "who": "table",
+          "text": "Reserva general: monedas, sellos del Daimio y losetas de intercambio de activación."
+        }
+      ]
+    },
+    {
+      "id": "players",
+      "title": "Jugadores",
+      "steps": [
+        {
+          "id": "pboard",
+          "who": "eachPlayer",
+          "text": "Cada jugador coge un tablero de dominio, 3 fichas de recurso en el 0 de sus marcadores, los 8 sellos de su clan y su ficha de puntos junto al marcador."
+        },
+        {
+          "id": "cyl",
+          "who": "eachPlayer",
+          "text": "Cada jugador apila sus 6 cilindros de lámpara (2 de cada color) en las lámparas de su color."
+        },
+        {
+          "id": "first",
+          "who": "table",
+          "text": "Elegid jugador inicial (o sortéalo aquí); coloca la ficha de jugador inicial junto a su tablero con su clan a la vista.",
+          "randomizer": {
+            "type": "firstPlayer"
+          }
+        },
+        {
+          "id": "startCards",
+          "who": "table",
+          "text": "Baraja las cartas de recurso inicial y saca 3. El segundo jugador elige una, gana sus recursos y la pone girada en la lámpara que indique; luego el inicial elige entre las 2 que quedan. La sobrante, a la caja."
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "id": "round",
+      "title": "Dos rondas de 6 turnos",
+      "items": [
+        {
+          "id": "r1",
+          "text": "Ronda de ida: en tu turno pones un cilindro de tu tablero en una localización. Vacía: de color distinto al de la lámpara de la loseta; con cilindros: de color distinto a los que haya (máximo 3)."
+        },
+        {
+          "id": "r2",
+          "text": "Cambio: tras 6 turnos cada uno, el inicial pasa la ficha al otro, que empieza la ronda de vuelta (así hace un turno doble)."
+        },
+        {
+          "id": "r3",
+          "text": "Ronda de vuelta: coges el cilindro de arriba de cualquier pila (sea de quien sea) y lo pones en tu lámpara de su color, sin límite de altura."
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "title": "Tu turno",
+      "items": [
+        {
+          "id": "t1",
+          "text": "1. Opcional: descarta una ficha de intercambio de activación para cambiar de sitio 2 losetas de activación del castillo (máx. 2 fichas)."
+        },
+        {
+          "id": "t2",
+          "text": "2. Pon o retira un cilindro."
+        },
+        {
+          "id": "t3",
+          "text": "3. Lámpara: ganas lo visible en la lámpara del color que acabas de cubrir, tanto lo impreso como lo de sus cartas."
+        },
+        {
+          "id": "t4",
+          "text": "4. Haz las 2 acciones adyacentes a esa localización (loseta de activación o carta de influencia), en el orden que quieras. Por cada una que no hagas, ganas 1 beneficio del pozo."
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Acciones",
+      "items": [
+        {
+          "id": "a1",
+          "text": "Comprar carta de influencia: paga su coste en monedas y/o sellos, llévala a tu tablero y haz su acción. Solo puntúa al final si la has mejorado (girado)."
+        },
+        {
+          "id": "a2",
+          "text": "Jardín: paga 2 o 5 de alimento y pon un sello en un hueco libre; ganas la recompensa de esa columna y al final su icono extra."
+        },
+        {
+          "id": "a3",
+          "text": "Entrenamiento: paga 2 o 5 de hierro, pon un sello y elige una de las 2 recompensas de la loseta. Al final multiplican katanas y kabutos."
+        },
+        {
+          "id": "a4",
+          "text": "Cortesano: paga 2 nácares para avanzar 1 espacio o 5 para avanzar 2; solo ganas la recompensa donde te paras. El primero en moverse elige lado del castillo."
+        },
+        {
+          "id": "a5",
+          "text": "Comercio: paga 1 recurso para comprar la carta de arriba de un mazo (pagando su coste), 2 por una mercancía común o 5 por una valiosa."
+        },
+        {
+          "id": "a6",
+          "text": "Lámparas: activa una de tus 3 lámparas. Mejorar: gira hasta 2 cartas de influencia tuyas."
+        },
+        {
+          "id": "a7",
+          "text": "Pozo: 1 recurso, 1 sello, 1 moneda, 1 ficha de intercambio o 1 punto de clan."
+        },
+        {
+          "id": "a8",
+          "text": "Límites: 7 de cada recurso y 10 entre monedas y sellos. En cualquier momento, 2 sellos = 1 recurso."
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "title": "Puntuación final",
+      "items": [
+        {
+          "id": "e1",
+          "text": "Abanicos rojos: puntos al momento. Abanicos dorados: solo al final. Iconos de cartas mejoradas, jardines y mercancías."
+        },
+        {
+          "id": "e2",
+          "text": "Banderas × 1, 2 o 3 según el piso de tu cortesano. Katanas × sellos en entrenamiento básico. Kabutos × (sellos en básico + 2 por sello en élite). Grullas azules × grullas blancas."
+        },
+        {
+          "id": "e3",
+          "text": "Sobrantes: 1 punto por cada 5 monedas/sellos; 1 punto por cada recurso con 3-6 y 2 si está en 7."
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "notes": "Suma también las losetas de +40/+80 del marcador.",
+    "categories": [
+      {
+        "id": "track",
+        "label": "Marcador de puntos de clan"
+      },
+      {
+        "id": "banners",
+        "label": "Banderas",
+        "inputs": [
+          {
+            "id": "n",
+            "label": "Banderas",
+            "mult": 1
+          },
+          {
+            "id": "floor",
+            "label": "Piso (1-3)",
+            "factor": true
+          }
+        ]
+      },
+      {
+        "id": "katanas",
+        "label": "Katanas",
+        "inputs": [
+          {
+            "id": "basic",
+            "label": "Sellos en básico",
+            "mult": 1
+          },
+          {
+            "id": "n",
+            "label": "Katanas",
+            "factor": true
+          }
+        ]
+      },
+      {
+        "id": "kabutos",
+        "label": "Kabutos",
+        "inputs": [
+          {
+            "id": "basic",
+            "label": "Sellos en básico",
+            "mult": 1
+          },
+          {
+            "id": "elite",
+            "label": "Sellos en élite",
+            "mult": 2
+          },
+          {
+            "id": "n",
+            "label": "Kabutos",
+            "factor": true
+          }
+        ]
+      },
+      {
+        "id": "origami",
+        "label": "Grullas",
+        "inputs": [
+          {
+            "id": "blue",
+            "label": "Azules",
+            "mult": 1
+          },
+          {
+            "id": "white",
+            "label": "Blancas",
+            "factor": true
+          }
+        ]
+      },
+      {
+        "id": "coins",
+        "label": "Monedas y sellos sobrantes",
+        "inputs": [
+          {
+            "id": "n",
+            "label": "Monedas + sellos",
+            "mult": 1
+          }
+        ],
+        "divide": 5
+      },
+      {
+        "id": "res",
+        "label": "Recursos sobrantes",
+        "help": "1 por cada recurso con 3-6 unidades; 2 si está en 7."
+      }
+    ],
+    "tiebreak": "Más sellos de clan colocados; después, el cortesano más alto en el castillo. Si persiste, victoria compartida."
+  }
+}

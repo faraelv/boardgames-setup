@@ -1,0 +1,771 @@
+{
+  "schemaVersion": 1,
+  "id": "harmonies",
+  "name": "Harmonies",
+  "publisher": "Libellud",
+  "sources": [
+    {
+      "title": "Harmonies – Reglas de juego",
+      "file": "Harmonies.pdf"
+    },
+    {
+      "title": "Harmonies: Crescendo – Reglas de juego",
+      "file": "Harmonies - Crescendo.pdf"
+    }
+  ],
+  "players": {
+    "min": 1,
+    "max": 4,
+    "default": 2
+  },
+  "options": [
+    {
+      "id": "crescendo",
+      "label": "¿Expansión Crescendo?",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "side",
+      "label": "Cara de los tableros",
+      "type": "choice",
+      "default": "A",
+      "when": {
+        "not": {
+          "is": "crescendo"
+        }
+      },
+      "choices": [
+        {
+          "value": "A",
+          "label": "A — el río (recomendada al principio)"
+        },
+        {
+          "value": "B",
+          "label": "B — las islas"
+        }
+      ]
+    },
+    {
+      "id": "sideCr",
+      "label": "Cara de los tableros",
+      "type": "choice",
+      "default": "A",
+      "when": {
+        "is": "crescendo"
+      },
+      "choices": [
+        {
+          "value": "A",
+          "label": "A — el río"
+        },
+        {
+          "value": "B",
+          "label": "B — las islas"
+        },
+        {
+          "value": "C",
+          "label": "C — sin centro, edificios de 8"
+        },
+        {
+          "value": "D",
+          "label": "D — espacios secos"
+        }
+      ]
+    },
+    {
+      "id": "sanctuaries",
+      "label": "¿Módulo Santuarios?",
+      "type": "boolean",
+      "default": true,
+      "when": {
+        "is": "crescendo"
+      }
+    },
+    {
+      "id": "whispers",
+      "label": "¿Módulo Susurros?",
+      "type": "boolean",
+      "default": false,
+      "when": {
+        "is": "crescendo"
+      }
+    },
+    {
+      "id": "spirits",
+      "label": "¿Cartas de Espíritu de la naturaleza?",
+      "type": "boolean",
+      "default": false,
+      "help": "Mejor tras varias partidas."
+    }
+  ],
+  "vars": {
+    "spaces": [
+      {
+        "when": {
+          "eq": [
+            "players",
+            1
+          ]
+        },
+        "value": 3
+      },
+      {
+        "value": 5
+      }
+    ],
+    "cards": [
+      {
+        "when": {
+          "eq": [
+            "players",
+            1
+          ]
+        },
+        "value": 3
+      },
+      {
+        "value": 5
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "table",
+      "title": "Mesa",
+      "steps": [
+        {
+          "id": "board",
+          "who": "table",
+          "text": "Pon el tablero central por la cara de 2-4 jugadores.",
+          "when": {
+            "gte": [
+              "players",
+              2
+            ]
+          }
+        },
+        {
+          "id": "boardSolo",
+          "who": "table",
+          "text": "Pon el tablero central por la cara de solitario (3 espacios).",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        },
+        {
+          "id": "bag",
+          "who": "table",
+          "text": "Mete todas las fichas en la bolsa y rellena cada uno de los {spaces} espacios del tablero central con 3 fichas al azar."
+        },
+        {
+          "id": "whispers",
+          "who": "table",
+          "text": "Susurros: baraja las 10 cartas de Susurro con las de Animal y deja los cubos de Susurro junto a los de Animal.",
+          "when": {
+            "all": [
+              {
+                "is": "crescendo"
+              },
+              {
+                "is": "whispers"
+              }
+            ]
+          }
+        },
+        {
+          "id": "animals",
+          "who": "table",
+          "text": "Baraja las cartas de Animal, pon {cards} boca arriba junto al tablero central y el resto en un mazo al lado, con los cubos de Animal al alcance de todos."
+        },
+        {
+          "id": "sanct",
+          "who": "table",
+          "text": "Santuarios: baraja las piezas, haz una pila con la cara «en curso» hacia arriba y pon las 2 primeras al lado, de modo que haya 3 visibles.",
+          "when": {
+            "all": [
+              {
+                "is": "crescendo"
+              },
+              {
+                "is": "sanctuaries"
+              }
+            ]
+          }
+        },
+        {
+          "id": "spirits",
+          "who": "eachPlayer",
+          "text": "Espíritus: baraja las cartas de Espíritu de la naturaleza y reparte 2 boca abajo a cada jugador; en tu primer turno eliges una, la pones sobre tu tablero con su cubo de Espíritu y devuelves la otra a la caja.",
+          "when": {
+            "is": "spirits"
+          }
+        },
+        {
+          "id": "noSpirits",
+          "who": "table",
+          "text": "Deja en la caja las cartas de Espíritu de la naturaleza y sus cubos.",
+          "when": {
+            "not": {
+              "is": "spirits"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "players",
+      "title": "Jugadores",
+      "steps": [
+        {
+          "id": "pboard",
+          "who": "eachPlayer",
+          "text": "Cada jugador coge un tablero individual por la cara elegida (todos la misma) y la carta de Ayuda de esa misma cara."
+        },
+        {
+          "id": "first",
+          "who": "table",
+          "text": "Empieza quien haya visto un paisaje impresionante más recientemente, o sortéalo aquí. Gira la flecha del tablero central hacia él.",
+          "when": {
+            "gte": [
+              "players",
+              2
+            ]
+          },
+          "randomizer": {
+            "type": "firstPlayer"
+          }
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "id": "turn",
+      "title": "Tu turno (en el orden que quieras)",
+      "items": [
+        {
+          "id": "t1",
+          "text": "Obligatorio, una vez: coge las 3 fichas de UN espacio del tablero central y colócalas en tu tablero. Entre ficha y ficha puedes hacer acciones opcionales."
+        },
+        {
+          "id": "t2",
+          "text": "Opcional, una vez: coge 1 carta de Animal visible y ponla encima de tu tablero con tantos cubos como espacios tenga. Máximo 4 cartas a la vez (cuentan también los Espíritus sin completar)."
+        },
+        {
+          "id": "t3",
+          "text": "Opcional, cuantas veces quieras: si en tu tablero está el patrón de una carta (en cualquier orientación y con las alturas indicadas), mueve 1 cubo de la carta a la ficha marcada. Máximo 1 cubo por espacio y es definitivo."
+        },
+        {
+          "id": "t4",
+          "text": "Al acabar: rellena el espacio vacío del tablero central con 3 fichas de la bolsa y repón las cartas de Animal hasta tener {cards}.",
+          "when": {
+            "gte": [
+              "players",
+              2
+            ]
+          }
+        },
+        {
+          "id": "t5",
+          "text": "Solitario, al acabar: las 6 fichas que quedan en el tablero central van a la caja (no a la bolsa) y rellenas los 3 espacios. Si no cogiste carta, puedes descartar 1 carta visible y reponerla.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        },
+        {
+          "id": "t6",
+          "text": "Santuarios: además puedes coger 1 pieza de Santuario (cuenta para el límite de 4). Te permite hacer la pila de su dibujo; al completarla, gírala y déjala junto a tu tablero.",
+          "when": {
+            "all": [
+              {
+                "is": "crescendo"
+              },
+              {
+                "is": "sanctuaries"
+              }
+            ]
+          }
+        },
+        {
+          "id": "t7",
+          "text": "Santuario completado: si a una carta de Animal de uno de sus 2 colores le queda exactamente 1 cubo, puedes ponerlo sobre el santuario (sin límite de cubos).",
+          "when": {
+            "all": [
+              {
+                "is": "crescendo"
+              },
+              {
+                "is": "sanctuaries"
+              }
+            ]
+          }
+        },
+        {
+          "id": "t8",
+          "text": "Susurros: se cogen como una carta de Animal (2 cubos). Cuando formes su patrón, pon un cubo de Susurro; puede compartir espacio con un cubo de Animal o de Espíritu. Con los 2 colocados, la carta deja de contar para el límite.",
+          "when": {
+            "all": [
+              {
+                "is": "crescendo"
+              },
+              {
+                "is": "whispers"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiles",
+      "title": "Colocar fichas",
+      "items": [
+        {
+          "id": "p1",
+          "text": "Siempre en espacios vacíos o encima de 1-2 fichas según estas pilas; nunca debajo de otras fichas ni donde haya un cubo de Animal."
+        },
+        {
+          "id": "p2",
+          "text": "Montaña: hasta 3 fichas grises apiladas. Árbol: 1 verde sola, o sobre 1 o 2 marrones. Edificio: 1 roja sobre 1 marrón, gris o roja. Las azules y amarillas no se apilan."
+        },
+        {
+          "id": "p3",
+          "text": "Cara C: el espacio central no existe.",
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "not": {
+                      "is": "crescendo"
+                    }
+                  },
+                  {
+                    "eq": [
+                      "side",
+                      "C"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "is": "crescendo"
+                  },
+                  {
+                    "eq": [
+                      "sideCr",
+                      "C"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "p4",
+          "text": "Cara D: los espacios secos pasan a normales en cuanto hay agua en un espacio adyacente.",
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "not": {
+                      "is": "crescendo"
+                    }
+                  },
+                  {
+                    "eq": [
+                      "side",
+                      "D"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "is": "crescendo"
+                  },
+                  {
+                    "eq": [
+                      "sideCr",
+                      "D"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "title": "Final",
+      "items": [
+        {
+          "id": "e1",
+          "text": "Se activa si no quedan fichas en la bolsa para rellenar o si al acabar su turno alguien tiene 2 o menos espacios vacíos. Se termina la ronda para que todos jueguen los mismos turnos.",
+          "when": {
+            "gte": [
+              "players",
+              2
+            ]
+          }
+        },
+        {
+          "id": "e1s",
+          "text": "Se activa si no quedan fichas en la bolsa para rellenar o si al acabar tu turno tienes 2 o menos espacios vacíos.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        },
+        {
+          "id": "e2",
+          "text": "Árboles y montañas: 1/3/7 puntos según altura 1/2/3. Una montaña solo puntúa si toca otra montaña."
+        },
+        {
+          "id": "e3",
+          "text": "Campos: 5 puntos por cada grupo de 2 o más amarillas (un grupo grande sigue valiendo 5).",
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "is": "crescendo"
+                      }
+                    },
+                    {
+                      "eq": [
+                        "side",
+                        "D"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "is": "crescendo"
+                    },
+                    {
+                      "eq": [
+                        "sideCr",
+                        "D"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "e3d",
+          "text": "Cara D: árboles solo puntúan en espacios normales; campos 6 puntos por grupo con al menos 1 ficha en espacio normal.",
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "not": {
+                      "is": "crescendo"
+                    }
+                  },
+                  {
+                    "eq": [
+                      "side",
+                      "D"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "is": "crescendo"
+                  },
+                  {
+                    "eq": [
+                      "sideCr",
+                      "D"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "e4",
+          "text": "Edificios: 5 puntos si tocan fichas de al menos 3 colores distintos (cuenta la ficha de arriba).",
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "is": "crescendo"
+                      }
+                    },
+                    {
+                      "eq": [
+                        "side",
+                        "C"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "is": "crescendo"
+                    },
+                    {
+                      "eq": [
+                        "sideCr",
+                        "C"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "e4c",
+          "text": "Cara C: edificios 8 puntos si tocan al menos 4 colores distintos.",
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "not": {
+                      "is": "crescendo"
+                    }
+                  },
+                  {
+                    "eq": [
+                      "side",
+                      "C"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "is": "crescendo"
+                  },
+                  {
+                    "eq": [
+                      "sideCr",
+                      "C"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "e5",
+          "text": "Río (caras A, C y D): tu mejor río, por su camino más corto: 1 ficha 0, 2→2, 3→5, 4→8, 5→11, 6→15 y +4 por cada ficha más.",
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "is": "crescendo"
+                      }
+                    },
+                    {
+                      "eq": [
+                        "side",
+                        "B"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "is": "crescendo"
+                    },
+                    {
+                      "eq": [
+                        "sideCr",
+                        "B"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "e6",
+          "text": "Islas (cara B): 5 puntos por cada zona separada por fichas azules (como mínimo hay 1).",
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "not": {
+                      "is": "crescendo"
+                    }
+                  },
+                  {
+                    "eq": [
+                      "side",
+                      "B"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "is": "crescendo"
+                  },
+                  {
+                    "eq": [
+                      "sideCr",
+                      "B"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "e7",
+          "text": "Cartas: cada carta da los puntos del espacio superior que ya no tenga cubo (con todos los cubos encima, 0)."
+        },
+        {
+          "id": "e8",
+          "text": "Santuarios completados: 3 puntos por cada ficha adyacente de uno de sus 2 colores. Susurros: 2 puntos por cubo solo, 5 si comparte espacio con un Animal o Espíritu.",
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "is": "crescendo"
+                  },
+                  {
+                    "is": "sanctuaries"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "is": "crescendo"
+                  },
+                  {
+                    "is": "whispers"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "e9",
+          "text": "Solitario: busca tu número de soles en el cuadernillo según tu puntuación, la cara del tablero y el Espíritu elegido.",
+          "when": {
+            "eq": [
+              "players",
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "categories": [
+      {
+        "id": "trees",
+        "label": "Árboles"
+      },
+      {
+        "id": "mountains",
+        "label": "Montañas"
+      },
+      {
+        "id": "fields",
+        "label": "Campos"
+      },
+      {
+        "id": "buildings",
+        "label": "Edificios"
+      },
+      {
+        "id": "water",
+        "label": "Agua (río o islas)"
+      },
+      {
+        "id": "animals",
+        "label": "Cartas de Animal"
+      },
+      {
+        "id": "spirit",
+        "label": "Espíritu de la naturaleza",
+        "when": {
+          "is": "spirits"
+        }
+      },
+      {
+        "id": "sanctuaries",
+        "label": "Santuarios",
+        "when": {
+          "all": [
+            {
+              "is": "crescendo"
+            },
+            {
+              "is": "sanctuaries"
+            }
+          ]
+        }
+      },
+      {
+        "id": "whispers",
+        "label": "Susurros",
+        "when": {
+          "all": [
+            {
+              "is": "crescendo"
+            },
+            {
+              "is": "whispers"
+            }
+          ]
+        }
+      }
+    ],
+    "tiebreak": "Quien haya colocado más cubos de Animal; si persiste, victoria compartida."
+  }
+}

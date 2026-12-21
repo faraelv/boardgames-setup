@@ -8,6 +8,7 @@
  "castillosBorgona": "#6ea2b0",
  "catan": "#aa754c",
  "catanDuelo": "#9e6847",
+ "cervezaPan": "#9e7247",
  "concordia": "#a48a63",
  "distilled": "#9d7648",
  "duneUprising": "#8e826d",
@@ -16,6 +17,7 @@
  "faraway": "#a98278",
  "fiveTribes": "#826764",
  "galaxyTrucker": "#5f7a9e",
+ "harmonies": "#b6a962",
  "heat": "#b18f64",
  "lorenzo": "#9b6f4b",
  "oldKingsCrown": "#72afc0",
@@ -27,5 +29,6 @@
  "terraformingMars": "#a67854",
  "tmDados": "#958359",
  "ttrEuropa": "#7d8696",
+ "whiteCastleDuel": "#a78c72",
  "wingspan": "#ac9086"
 }
